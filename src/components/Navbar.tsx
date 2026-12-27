@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NovjaxLogo } from "./NovjaxLogo";
+import { NovjaxLogo } from "public\assets\aistudio\navjax.svg";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
