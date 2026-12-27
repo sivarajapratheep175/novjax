@@ -1,41 +1,41 @@
-import React from 'react';
+import React from "react";
 import {
   Brain,
   Cpu,
   FlaskConical,
   GraduationCap,
   Landmark,
-} from 'lucide-react';
+} from "lucide-react";
 
 const FUTURE_AREAS = [
   {
-    title: 'AI & Intelligent Systems',
+    title: "AI & Intelligent Systems",
     description:
-      'Exploring applied machine intelligence and decision-support tools designed around real workflow bottlenecks.',
+      "Exploring applied machine intelligence and decision-support tools designed around real workflow bottlenecks.",
     icon: Brain,
   },
   {
-    title: 'Research & Innovation',
+    title: "Research & Innovation",
     description:
-      'Long-term technical R&D into developer tooling, modular software architectures, and emerging computing models.',
+      "Long-term technical R&D into developer tooling, modular software architectures, and emerging computing models.",
     icon: FlaskConical,
   },
   {
-    title: 'Education Technology',
+    title: "Education Technology",
     description:
-      'Future initiatives aimed at practical digital learning tools and accessible skill-building platforms.',
+      "Future initiatives aimed at practical digital learning tools and accessible skill-building platforms.",
     icon: GraduationCap,
   },
   {
-    title: 'Financial Technology',
+    title: "Financial Technology",
     description:
-      'Exploratory concepts around transparent digital commerce, SME financial tooling, and streamlined payments.',
+      "Exploratory concepts around transparent digital commerce, SME financial tooling, and streamlined payments.",
     icon: Landmark,
   },
   {
-    title: 'Smart Devices & Electronics',
+    title: "Smart Devices & Electronics",
     description:
-      'Long-horizon hardware and embedded software exploration connecting physical systems with cloud platforms.',
+      "Long-horizon hardware and embedded software exploration connecting physical systems with cloud platforms.",
     icon: Cpu,
   },
 ];
@@ -56,7 +56,7 @@ export const FutureVisionSection: React.FC = () => {
               Looking Beyond Today.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-              While SPLANJOX currently focuses on startup MVPs, custom web and
+              While novjax currently focuses on startup MVPs, custom web and
               mobile software, backend engineering, and creative design, our
               long-term roadmap explores new domains where practical technology
               can create lasting value.
@@ -66,7 +66,7 @@ export const FutureVisionSection: React.FC = () => {
           <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs sm:text-sm text-[#64748B] max-w-sm">
             <span className="font-semibold text-[#080F1C]">
               Long-term roadmap:
-            </span>{' '}
+            </span>{" "}
             These areas represent future exploration and research—not current
             operational departments.
           </div>
