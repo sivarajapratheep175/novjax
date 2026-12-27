@@ -14,19 +14,6 @@ interface ApiResponse {
   json(data: unknown): void;
 }
 
-const ALLOWED_PROJECT_TYPES = new Set([
-  'Technology & Software',
-  'Startup MVP',
-  'Web Application',
-  'Mobile Application',
-  'Backend & API',
-  'AI & Automation',
-  'Creative & Design',
-  'Brand Identity & UI/UX',
-  'Technical Consultation',
-  'Other',
-]);
-
 interface RateLimitEntry {
   count: number;
   resetAt: number;
@@ -35,6 +22,15 @@ interface RateLimitEntry {
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const rateLimitStore = new Map<string, RateLimitEntry>();
+
+const ALLOWED_BUDGETS = new Set([
+  'Under $2,500',
+  '$2,500 – $5,000',
+  '$5,000 – $10,000',
+  '$10,000 – $25,000',
+  '$25,000+',
+  'Not sure yet',
+]);
 
 function getClientIp(req: ApiRequest): string {
   const cloudflareIp = req.headers['cf-connecting-ip'];
@@ -75,9 +71,18 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
+function sanitizeSingleLine(value: string): string {
+  return value.replace(/[\r\n\u2028\u2029]+/g, ' ').trim();
+}
+
 function isValidEmail(email: string): boolean {
   if (email.length > 254) return false;
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function isValidWhatsapp(value: string): boolean {
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 9 && digits.length <= 15;
 }
 
 function parseBody(rawBody: unknown): Record<string, unknown> {
@@ -112,7 +117,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     res.status(429).json({
       ok: false,
       message:
-        `Too many inquiries sent recently. Please wait 15 minutes or email ${OFFICIAL_EMAIL} directly.`,
+        'Too many inquiries sent recently. Please wait 15 minutes or reach us directly via email or WhatsApp.',
     });
     return;
   }
@@ -127,24 +132,54 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return;
   }
 
-  const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  const projectType = typeof body.projectType === 'string' ? body.projectType.trim() : '';
+  const fullName =
+    typeof body.fullName === 'string' ? sanitizeSingleLine(body.fullName) : '';
+  const email =
+    typeof body.email === 'string'
+      ? sanitizeSingleLine(body.email).toLowerCase()
+      : '';
+  const company =
+    typeof body.company === 'string' ? sanitizeSingleLine(body.company) : '';
+  const service =
+    typeof body.service === 'string' ? sanitizeSingleLine(body.service) : '';
+  const country =
+    typeof body.country === 'string' ? sanitizeSingleLine(body.country) : '';
+  const budget =
+    typeof body.budget === 'string' ? sanitizeSingleLine(body.budget) : '';
+  const whatsapp =
+    typeof body.whatsapp === 'string' ? sanitizeSingleLine(body.whatsapp) : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
   const errors: Record<string, string> = {};
 
   if (fullName.length < 2 || fullName.length > 100) {
-    errors.fullName = 'Please enter your full name (2 to 100 characters).';
+    errors.fullName = 'Please enter your name (2 to 100 characters).';
   }
-  if (!isValidEmail(email)) {
+  if (email) {
+    if (!isValidEmail(email)) {
+      errors.email = 'Please enter a valid email address.';
+    }
+  } else if (!whatsapp) {
     errors.email = 'Please enter a valid email address.';
   }
-  if (!ALLOWED_PROJECT_TYPES.has(projectType)) {
-    errors.projectType = 'Please select a valid project type.';
+  if (whatsapp && !isValidWhatsapp(whatsapp)) {
+    errors.whatsapp = 'Please enter a valid WhatsApp number.';
+  }
+  if (company.length > 120) {
+    errors.company = 'Company name must be 120 characters or fewer.';
+  }
+  if (service.length > 120) {
+    errors.service = 'Please select a valid service.';
+  }
+  if (country && (country.length < 2 || country.length > 100)) {
+    errors.country = 'Please enter a valid country name.';
+  }
+  if (budget && !ALLOWED_BUDGETS.has(budget)) {
+    errors.budget = 'Please select a valid budget range in USD.';
   }
   if (message.length < 10 || message.length > 4000) {
-    errors.message = 'Please describe your problem or project (10 to 4000 characters).';
+    errors.message =
+      'Please share a short message about your project (at least 10 characters).';
   }
 
   if (Object.keys(errors).length > 0) {
@@ -157,12 +192,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL.trim();
+  if (!apiKey || !toEmail) {
     res.status(503).json({
       ok: false,
       emailNotConfigured: true,
       message:
-        `Automated email delivery is not configured on the server yet. Please use the direct email option below or write to ${OFFICIAL_EMAIL}.`,
+        'Automated email delivery is not configured yet. Please tap WhatsApp below (+94 70 489 6719) to send your brief directly.',
     });
     return;
   }
@@ -170,22 +206,29 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const inquiryId = randomUUID();
   const createdAt = new Date().toISOString();
   const fromEmail =
-    process.env.CONTACT_FROM_EMAIL?.trim() || 'NOVJAX Website <onboarding@resend.dev>';
-  const toEmail =
-    process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL;
+    process.env.CONTACT_FROM_EMAIL?.trim() ||
+    'NOVJAX Website <onboarding@resend.dev>';
 
   const textBody = [
     'New project inquiry via NOVJAX website',
     '',
     `Inquiry ID: ${inquiryId}`,
     `Name: ${fullName}`,
-    `Email: ${email}`,
-    `Project Type: ${projectType}`,
+    email ? `Email: ${email}` : null,
+    company ? `Company: ${company}` : null,
+    service ? `Service: ${service}` : null,
+    country ? `Country: ${country}` : null,
+    budget ? `Budget Range (USD): ${budget}` : null,
+    whatsapp ? `WhatsApp: ${whatsapp}` : null,
     `Submitted: ${createdAt}`,
     '',
-    'Message:',
+    'Project Details:',
     message,
-  ].join('\n');
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+
+  const subjectSuffix = [service, budget].filter(Boolean).join(' · ');
 
   try {
     const response = await fetch('https://api.resend.com/emails', {
@@ -197,20 +240,22 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
-        reply_to: email,
-        subject: `[NOVJAX Inquiry] ${projectType} — ${fullName}`,
+        ...(email ? { reply_to: email } : {}),
+        subject: `[NOVJAX Lead] ${fullName}${subjectSuffix ? ` — ${subjectSuffix}` : ''}`,
         text: textBody,
       }),
     });
 
     if (!response.ok) {
-      const errText = await response.text().catch(() => 'Unknown email provider error');
+      const errText = await response
+        .text()
+        .catch(() => 'Unknown email provider error');
       console.error('Resend relay error:', errText);
       res.status(502).json({
         ok: false,
         inquiryId,
         message:
-          `Email forwarding encountered a provider error. Please send your inquiry directly to ${OFFICIAL_EMAIL}.`,
+          'Email forwarding encountered a temporary error. Please send your brief via WhatsApp (+94 70 489 6719).',
       });
       return;
     }
@@ -219,7 +264,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ok: true,
       inquiryId,
       deliveryMode: 'email',
-      message: 'Thank you. Your inquiry has been received and emailed to NOVJAX.',
+      message:
+        'Thank you! Your message has been received and we will get back to you soon.',
     });
   } catch (err) {
     console.error('Resend relay exception:', err);
@@ -227,7 +273,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ok: false,
       inquiryId,
       message:
-        `Network error while forwarding your inquiry. Please email ${OFFICIAL_EMAIL} directly.`,
+        'Network error while forwarding your inquiry. Please message us on WhatsApp (+94 70 489 6719).',
     });
   }
 }

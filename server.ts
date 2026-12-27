@@ -9,24 +9,15 @@ import { OFFICIAL_EMAIL } from './src/config/contactInfo.ts';
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-const ALLOWED_PROJECT_TYPES = new Set([
-  'Technology & Software',
-  'Startup MVP',
-  'Web Application',
-  'Mobile Application',
-  'Backend & API',
-  'AI & Automation',
-  'Creative & Design',
-  'Brand Identity & UI/UX',
-  'Technical Consultation',
-  'Other',
-]);
-
 interface ContactInquiry {
   id: string;
   fullName: string;
-  email: string;
-  projectType: string;
+  email?: string;
+  company?: string;
+  service?: string;
+  country?: string;
+  budget?: string;
+  whatsapp?: string;
   message: string;
   createdAt: string;
   ip: string;
@@ -42,6 +33,15 @@ const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const rateLimitStore = new Map<string, RateLimitEntry>();
 let persistWriteQueue: Promise<void> = Promise.resolve();
+
+const ALLOWED_BUDGETS = new Set([
+  'Under $2,500',
+  '$2,500 – $5,000',
+  '$5,000 – $10,000',
+  '$10,000 – $25,000',
+  '$25,000+',
+  'Not sure yet',
+]);
 
 function getClientIp(req: Request): string {
   return req.ip || req.socket.remoteAddress || 'unknown';
@@ -69,9 +69,18 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
+function sanitizeSingleLine(value: string): string {
+  return value.replace(/[\r\n\u2028\u2029]+/g, ' ').trim();
+}
+
 function isValidEmail(email: string): boolean {
   if (email.length > 254) return false;
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function isValidWhatsapp(value: string): boolean {
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 9 && digits.length <= 15;
 }
 
 async function persistInquiry(inquiry: ContactInquiry): Promise<void> {
@@ -103,27 +112,41 @@ async function persistInquiry(inquiry: ContactInquiry): Promise<void> {
   await operation;
 }
 
-async function sendViaResend(inquiry: ContactInquiry): Promise<{ sent: boolean; error?: string }> {
+async function sendViaResend(
+  inquiry: ContactInquiry,
+): Promise<{ sent: boolean; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL.trim();
+  if (!apiKey || !toEmail) {
     return { sent: false };
   }
 
-  const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || 'NOVJAX Website <onboarding@resend.dev>';
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL;
+  const fromEmail =
+    process.env.CONTACT_FROM_EMAIL?.trim() ||
+    'NOVJAX Website <onboarding@resend.dev>';
 
   const textBody = [
     'New project inquiry via NOVJAX website',
     '',
     `Inquiry ID: ${inquiry.id}`,
     `Name: ${inquiry.fullName}`,
-    `Email: ${inquiry.email}`,
-    `Project Type: ${inquiry.projectType}`,
+    inquiry.email ? `Email: ${inquiry.email}` : null,
+    inquiry.company ? `Company: ${inquiry.company}` : null,
+    inquiry.service ? `Service: ${inquiry.service}` : null,
+    inquiry.country ? `Country: ${inquiry.country}` : null,
+    inquiry.budget ? `Budget Range (USD): ${inquiry.budget}` : null,
+    inquiry.whatsapp ? `WhatsApp: ${inquiry.whatsapp}` : null,
     `Submitted: ${inquiry.createdAt}`,
     '',
-    'Message:',
+    'Project Details:',
     inquiry.message,
-  ].join('\n');
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+
+  const subjectSuffix = [inquiry.service, inquiry.budget]
+    .filter(Boolean)
+    .join(' · ');
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -134,14 +157,16 @@ async function sendViaResend(inquiry: ContactInquiry): Promise<{ sent: boolean; 
     body: JSON.stringify({
       from: fromEmail,
       to: [toEmail],
-      reply_to: inquiry.email,
-      subject: `[NOVJAX Inquiry] ${inquiry.projectType} — ${inquiry.fullName}`,
+      ...(inquiry.email ? { reply_to: inquiry.email } : {}),
+      subject: `[NOVJAX Lead] ${inquiry.fullName}${subjectSuffix ? ` — ${subjectSuffix}` : ''}`,
       text: textBody,
     }),
   });
 
   if (!response.ok) {
-    const errText = await response.text().catch(() => 'Unknown email provider error');
+    const errText = await response
+      .text()
+      .catch(() => 'Unknown email provider error');
     return { sent: false, error: errText };
   }
 
@@ -167,14 +192,14 @@ async function startServer(): Promise<void> {
     if (!checkRateLimit(ip)) {
       res.status(429).json({
         ok: false,
-        message: `Too many inquiries sent recently. Please wait 15 minutes or email ${OFFICIAL_EMAIL} directly.`,
+        message:
+          'Too many inquiries sent recently. Please wait 15 minutes or reach us directly via email or WhatsApp.',
       });
       return;
     }
 
     const body = req.body && typeof req.body === 'object' ? req.body : {};
 
-    // Honeypot anti-spam trap
     if (typeof body.website === 'string' && body.website.trim().length > 0) {
       res.status(400).json({
         ok: false,
@@ -183,24 +208,54 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-    const projectType = typeof body.projectType === 'string' ? body.projectType.trim() : '';
+    const fullName =
+      typeof body.fullName === 'string' ? sanitizeSingleLine(body.fullName) : '';
+    const email =
+      typeof body.email === 'string'
+        ? sanitizeSingleLine(body.email).toLowerCase()
+        : '';
+    const company =
+      typeof body.company === 'string' ? sanitizeSingleLine(body.company) : '';
+    const service =
+      typeof body.service === 'string' ? sanitizeSingleLine(body.service) : '';
+    const country =
+      typeof body.country === 'string' ? sanitizeSingleLine(body.country) : '';
+    const budget =
+      typeof body.budget === 'string' ? sanitizeSingleLine(body.budget) : '';
+    const whatsapp =
+      typeof body.whatsapp === 'string' ? sanitizeSingleLine(body.whatsapp) : '';
     const message = typeof body.message === 'string' ? body.message.trim() : '';
 
     const errors: Record<string, string> = {};
 
     if (fullName.length < 2 || fullName.length > 100) {
-      errors.fullName = 'Please enter your full name (2 to 100 characters).';
+      errors.fullName = 'Please enter your name (2 to 100 characters).';
     }
-    if (!isValidEmail(email)) {
+    if (email) {
+      if (!isValidEmail(email)) {
+        errors.email = 'Please enter a valid email address.';
+      }
+    } else if (!whatsapp) {
       errors.email = 'Please enter a valid email address.';
     }
-    if (!ALLOWED_PROJECT_TYPES.has(projectType)) {
-      errors.projectType = 'Please select a valid project type.';
+    if (whatsapp && !isValidWhatsapp(whatsapp)) {
+      errors.whatsapp = 'Please enter a valid WhatsApp number.';
+    }
+    if (company.length > 120) {
+      errors.company = 'Company name must be 120 characters or fewer.';
+    }
+    if (service.length > 120) {
+      errors.service = 'Please select a valid service.';
+    }
+    if (country && (country.length < 2 || country.length > 100)) {
+      errors.country = 'Please enter a valid country name.';
+    }
+    if (budget && !ALLOWED_BUDGETS.has(budget)) {
+      errors.budget = 'Please select a valid budget range in USD.';
     }
     if (message.length < 10 || message.length > 4000) {
-      errors.message = 'Please describe your problem or project (10 to 4000 characters).';
+      errors.message =
+        'Please share a short message about your project (at least 10 characters).';
     }
 
     if (Object.keys(errors).length > 0) {
@@ -212,12 +267,19 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    const emailConfigured = Boolean(process.env.RESEND_API_KEY?.trim());
+    const emailConfigured = Boolean(
+      process.env.RESEND_API_KEY?.trim() &&
+        (process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL.trim()),
+    );
     const inquiry: ContactInquiry = {
       id: randomUUID(),
       fullName,
-      email,
-      projectType,
+      email: email || undefined,
+      company: company || undefined,
+      service: service || undefined,
+      country: country || undefined,
+      budget: budget || undefined,
+      whatsapp: whatsapp || undefined,
       message,
       createdAt: new Date().toISOString(),
       ip,
@@ -230,7 +292,8 @@ async function startServer(): Promise<void> {
       console.error('Failed to persist inquiry:', err);
       res.status(500).json({
         ok: false,
-        message: `Unable to record your inquiry right now. Please email ${OFFICIAL_EMAIL} directly.`,
+        message:
+          'Unable to record your inquiry right now. Please message us on WhatsApp (+94 70 489 6719).',
       });
       return;
     }
@@ -244,7 +307,7 @@ async function startServer(): Promise<void> {
             ok: false,
             inquiryId: inquiry.id,
             message:
-              `Your inquiry was saved on the server, but email forwarding failed. Please write directly to ${OFFICIAL_EMAIL}.`,
+              'Your inquiry was saved, but email forwarding failed. Please message us on WhatsApp (+94 70 489 6719).',
           });
           return;
         }
@@ -253,7 +316,8 @@ async function startServer(): Promise<void> {
           ok: true,
           inquiryId: inquiry.id,
           deliveryMode: 'email',
-          message: 'Thank you. Your inquiry has been received and emailed to NOVJAX.',
+          message:
+            'Thank you! Your message has been received and we will get back to you soon.',
         });
         return;
       } catch (err) {
@@ -262,7 +326,7 @@ async function startServer(): Promise<void> {
           ok: false,
           inquiryId: inquiry.id,
           message:
-            `Your inquiry was saved on the server, but email forwarding encountered a network error. Please write directly to ${OFFICIAL_EMAIL}.`,
+            'Your inquiry was saved, but email forwarding hit a network error. Please message us on WhatsApp (+94 70 489 6719).',
         });
         return;
       }
@@ -273,7 +337,7 @@ async function startServer(): Promise<void> {
       inquiryId: inquiry.id,
       deliveryMode: 'stored',
       message:
-        `Your inquiry has been recorded by the NOVJAX server. Automated email relay is not configured yet—for urgent requests, please also email ${OFFICIAL_EMAIL}.`,
+        'Your message has been received. We will review it and follow up by email.',
     });
   });
 

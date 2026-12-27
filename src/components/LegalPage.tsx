@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Footer } from "./Footer";
 import {
+  OFFICIAL_DOMAIN_DISPLAY,
   OFFICIAL_EMAIL,
   OFFICIAL_PHONE_DISPLAY,
   OFFICIAL_PHONE_NUMBER,
@@ -15,7 +16,7 @@ type LegalSection = {
   paragraphs: React.ReactNode[];
 };
 
-const LAST_UPDATED = "December 9, 2026";
+const LAST_UPDATED = "December 27, 2026";
 
 const PRIVACY_SECTIONS: LegalSection[] = [
   {
@@ -33,10 +34,10 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     title: "Information We Collect",
     paragraphs: [
       <>
-        If you submit the contact form, the website requests your name, email
-        address, project type, and message. The server also records the time of
-        submission and the IP address associated with the request. The server
-        uses the request IP address for rate limiting.
+        If you submit the contact form, the website requests your name,
+        email address, and message. The server also records the time of
+        submission and the IP address associated with the request for rate
+        limiting.
       </>,
       <>
         If you contact us directly by email, phone, WhatsApp, or LinkedIn, we
@@ -135,18 +136,24 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     title: "Contact Information",
     paragraphs: [
       <>
-        Email:{" "}
-        <a
-          className="text-[#2563EB] font-medium hover:underline break-all"
-          href={`mailto:${OFFICIAL_EMAIL}`}
-        >
-          {OFFICIAL_EMAIL}
-        </a>
+        {OFFICIAL_EMAIL ? (
+          <>
+            Email:{" "}
+            <a
+              className="text-nj-accent-text font-medium hover:underline break-all"
+              href={`mailto:${OFFICIAL_EMAIL}`}
+            >
+              {OFFICIAL_EMAIL}
+            </a>
+          </>
+        ) : (
+          <>WhatsApp contact is available below for direct privacy enquiries.</>
+        )}
       </>,
       <>
         Phone:{" "}
         <a
-          className="text-[#2563EB] font-medium hover:underline break-all"
+          className="text-nj-accent-text font-medium hover:underline break-all"
           href={`tel:+${OFFICIAL_PHONE_NUMBER}`}
         >
           {OFFICIAL_PHONE_DISPLAY}
@@ -155,12 +162,12 @@ const PRIVACY_SECTIONS: LegalSection[] = [
       <>
         Website:{" "}
         <a
-          className="text-[#2563EB] font-medium hover:underline break-all"
+          className="text-nj-accent-text font-medium hover:underline break-all"
           href={OFFICIAL_WEBSITE}
           target="_blank"
           rel="noopener noreferrer"
         >
-          novjax.com
+          {OFFICIAL_DOMAIN_DISPLAY}
         </a>
       </>,
     ],
@@ -287,10 +294,11 @@ const TERMS_SECTIONS: LegalSection[] = [
     title: "Governing Law",
     paragraphs: [
       <>
-        These website terms are governed by the laws of Sri Lanka, without
-        limiting any mandatory protections or rights that apply to you under
-        applicable law. Any project agreement may set out additional
-        project-specific dispute terms.
+        These website terms are governed by the applicable laws of the
+        jurisdiction in which NOVJAX operates, without limiting any mandatory
+        protections or rights that apply to you under applicable law. Signed
+        project agreements may specify governing law and dispute resolution
+        terms for international engagements.
       </>,
     ],
   },
@@ -309,19 +317,28 @@ const TERMS_SECTIONS: LegalSection[] = [
     title: "Contact Information",
     paragraphs: [
       <>
-        Questions about these terms or a project enquiry can be sent to{" "}
-        <a
-          className="text-[#2563EB] font-medium hover:underline break-all"
-          href={`mailto:${OFFICIAL_EMAIL}`}
-        >
-          {OFFICIAL_EMAIL}
-        </a>
-        .
+        {OFFICIAL_EMAIL ? (
+          <>
+            Questions about these terms or a project enquiry can be sent to{" "}
+            <a
+              className="text-nj-accent-text font-medium hover:underline break-all"
+              href={`mailto:${OFFICIAL_EMAIL}`}
+            >
+              {OFFICIAL_EMAIL}
+            </a>
+            .
+          </>
+        ) : (
+          <>
+            Questions about these terms or a project enquiry can be sent via
+            WhatsApp using the number below.
+          </>
+        )}
       </>,
       <>
         Phone:{" "}
         <a
-          className="text-[#2563EB] font-medium hover:underline break-all"
+          className="text-nj-accent-text font-medium hover:underline break-all"
           href={`tel:+${OFFICIAL_PHONE_NUMBER}`}
         >
           {OFFICIAL_PHONE_DISPLAY}
@@ -330,12 +347,12 @@ const TERMS_SECTIONS: LegalSection[] = [
       <>
         Website:{" "}
         <a
-          className="text-[#2563EB] font-medium hover:underline break-all"
+          className="text-nj-accent-text font-medium hover:underline break-all"
           href={OFFICIAL_WEBSITE}
           target="_blank"
           rel="noopener noreferrer"
         >
-          novjax.com
+          {OFFICIAL_DOMAIN_DISPLAY}
         </a>
       </>,
     ],
@@ -421,7 +438,7 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
     updateMetadata(
       `${title} | NOVJAX`,
       description,
-      `https://novjax.com${path}`,
+      `https://${OFFICIAL_DOMAIN_DISPLAY}${path}`,
     );
 
     return () => {
@@ -454,29 +471,23 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
   }, [description, path, title]);
 
   return (
-    <div className="min-h-screen bg-white text-[#080F1C] flex flex-col selection:bg-[#2563EB] selection:text-white">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080F1C]/95 backdrop-blur-md">
+    <div className="min-h-screen bg-nj-bg text-nj-text flex flex-col selection:bg-nj-accent selection:text-nj-accent-ink transition-colors">
+      <header className="sticky top-0 z-40 border-b border-nj-border bg-nj-header backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a
             href="/"
             aria-label="NOVJAX Home"
-            className="inline-flex items-center gap-2 shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+            className="inline-flex items-center shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-nj-accent"
           >
             <img
-              src="/favicon.jpg"
-              alt=""
-              aria-hidden="true"
-              className="h-8 w-8 object-contain mix-blend-screen shrink-0"
-            />
-            <img
-              src="/assets/aistudio/Name.png"
+              src="/assets/novjax-icon.png"
               alt="NOVJAX"
-              className="h-6 w-auto max-w-[140px] sm:max-w-[156px] object-contain mix-blend-screen"
+              className="h-8 w-auto object-contain shrink-0"
             />
           </a>
           <a
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-nj-secondary hover:text-nj-text transition-colors whitespace-nowrap shrink-0 rounded"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to home
@@ -484,35 +495,35 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
         </div>
       </header>
 
-      <main className="flex-grow">
+      <main className="flex-grow bg-nj-surface-soft border-b border-nj-border">
         <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
           <div className="mb-10 sm:mb-12">
-            <p className="text-sm font-semibold text-[#2563EB] mb-3">
+            <p className="text-sm font-semibold text-nj-accent-text mb-3">
               NOVJAX · Legal
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#080F1C]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-nj-text">
               {title}
             </h1>
-            <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#64748B]">
+            <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-nj-secondary">
               {isPrivacy
                 ? "This page explains how information is handled when you browse the NOVJAX website or get in touch with us."
                 : "These terms explain the conditions that apply when you use the NOVJAX website and how separate project agreements relate to it."}
             </p>
-            <p className="mt-4 text-sm text-[#64748B]">
+            <p className="mt-4 text-sm text-nj-muted">
               Last Updated: {LAST_UPDATED}
             </p>
           </div>
 
-          <div className="divide-y divide-slate-200 border-y border-slate-200">
+          <div className="divide-y divide-nj-border border-y border-nj-border">
             {sections.map((section, index) => (
               <section key={section.title} className="py-6 sm:py-7">
-                <h2 className="text-lg sm:text-xl font-bold text-[#080F1C]">
-                  <span className="mr-2 text-[#2563EB]">
+                <h2 className="text-lg sm:text-xl font-bold text-nj-text">
+                  <span className="mr-2 text-nj-accent-text tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {section.title}
                 </h2>
-                <div className="mt-3 space-y-3 text-sm sm:text-base leading-7 text-[#475569]">
+                <div className="mt-3 space-y-3 text-sm sm:text-base leading-7 text-nj-secondary">
                   {section.paragraphs.map((paragraph, paragraphIndex) => (
                     <p key={paragraphIndex}>{paragraph}</p>
                   ))}

@@ -1,149 +1,143 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   AlertCircle,
-  Check,
+  ArrowRight,
   CheckCircle2,
-  Copy,
-  ExternalLink,
-  Linkedin,
   Loader2,
   Mail,
-  MapPin,
   MessageCircle,
-  Send,
 } from 'lucide-react';
 import {
-  getLinkedinUrl,
   getWhatsappUrl,
   OFFICIAL_EMAIL,
   OFFICIAL_PHONE_DISPLAY,
-  OFFICIAL_PHONE_NUMBER,
 } from '../config/contactLinks';
-
-const PROJECT_TYPES = [
-  'Technology & Software',
-  'Startup MVP',
-  'Web Application',
-  'Mobile Application',
-  'Backend & API',
-  'AI & Automation',
-  'Creative & Design',
-  'Brand Identity & UI/UX',
-  'Technical Consultation',
-  'Other',
-] as const;
-
-interface ContactSectionProps {
-  prefillVersion: number;
-  initialProjectType?: string;
-  initialMessage?: string;
-}
+import { SocialLinks } from './SocialLinks';
 
 interface FieldErrors {
   fullName?: string;
   email?: string;
-  projectType?: string;
+  company?: string;
+  service?: string;
+  budget?: string;
   message?: string;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({
-  prefillVersion,
-  initialProjectType,
-  initialMessage,
-}) => {
+const SERVICE_OPTIONS = [
+  'Software Development',
+  'AI Solutions & Automation',
+  'Mobile Application Development',
+  'UI/UX Design',
+  'Brand Identity',
+  'General Inquiry',
+] as const;
+
+const BUDGET_OPTIONS = [
+  'Under $2,500',
+  '$2,500 – $5,000',
+  '$5,000 – $10,000',
+  '$10,000 – $25,000',
+  '$25,000+',
+  'Not sure yet',
+] as const;
+
+const inputBaseClass =
+  'w-full min-h-[46px] rounded-lg border px-4 py-2.5 text-sm text-nj-text placeholder:text-nj-muted bg-nj-bg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-nj-accent/25';
+
+export const ContactSection: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [projectType, setProjectType] = useState<string>('Technology & Software');
+  const [company, setCompany] = useState('');
+  const [service, setService] = useState('');
+  const [budget, setBudget] = useState('');
   const [message, setMessage] = useState('');
   const [websiteHoneypot, setWebsiteHoneypot] = useState('');
 
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [serverFeedback, setServerFeedback] = useState('');
-  const [deliveryMode, setDeliveryMode] = useState<'email' | 'stored' | null>(null);
-  const [showMailtoFallback, setShowMailtoFallback] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const [showDirectFallback, setShowDirectFallback] = useState(false);
 
-  const whatsappUrl = getWhatsappUrl();
-  const linkedinUrl = getLinkedinUrl();
+  const hasEmail = Boolean(OFFICIAL_EMAIL.trim());
+  const directWhatsappUrl = getWhatsappUrl(
+    'Hi NOVJAX, I would like to discuss a project.',
+  );
 
-  const handleRequestChannel = (channelName: 'WhatsApp' | 'LinkedIn') => {
-    setProjectType('Technical Consultation');
-    setMessage(
-      `Hello NOVJAX,\n\nPlease share your direct ${channelName} link so we can connect regarding a project.`
+  const buildPrefilledWhatsappHref = () =>
+    getWhatsappUrl(
+      [
+        'Hi NOVJAX,',
+        `Name: ${fullName.trim() || '-'}`,
+        `Work Email: ${email.trim() || '-'}`,
+        company.trim() ? `Company: ${company.trim()}` : null,
+        service ? `Service: ${service}` : null,
+        budget ? `Budget: ${budget}` : null,
+        '',
+        'Project Details:',
+        message.trim() || 'I would like to discuss a project.',
+      ]
+        .filter((line): line is string => line !== null)
+        .join('\n'),
     );
-    setStatus('idle');
-    const messageEl = document.getElementById('contact-message');
-    messageEl?.focus();
+
+  const buildPrefilledMailtoHref = () => {
+    const subject = `Project Inquiry — ${fullName.trim() || 'NOVJAX Website'}${service ? ` (${service})` : ''}`;
+    const body = [
+      `Name: ${fullName.trim() || '-'}`,
+      `Work Email: ${email.trim() || '-'}`,
+      company.trim() ? `Company: ${company.trim()}` : null,
+      service ? `Service: ${service}` : null,
+      budget ? `Budget: ${budget}` : null,
+      '',
+      'Project Details:',
+      message.trim() || '',
+    ]
+      .filter((line): line is string => line !== null)
+      .join('\n');
+    return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  useEffect(() => {
-    if (prefillVersion === 0) return;
-    if (
-      initialProjectType &&
-      PROJECT_TYPES.includes(initialProjectType as (typeof PROJECT_TYPES)[number])
-    ) {
-      setProjectType(initialProjectType);
+  const clearError = (field: keyof FieldErrors) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
     }
-    if (initialMessage) {
-      setMessage(initialMessage);
-    }
-    setStatus('idle');
-    setServerFeedback('');
-    setFieldErrors({});
-    setShowMailtoFallback(false);
-  }, [prefillVersion, initialProjectType, initialMessage]);
+  };
 
-  const validateClient = (): FieldErrors => {
+  const validate = (): FieldErrors => {
     const errs: FieldErrors = {};
     if (fullName.trim().length < 2 || fullName.trim().length > 100) {
       errs.fullName = 'Please enter your full name (2 to 100 characters).';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
-      errs.email = 'Please enter a valid email address (for example, name@company.com).';
+    const trimmedEmail = email.trim();
+    if (
+      trimmedEmail.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)
+    ) {
+      errs.email = 'Please enter a valid work email address.';
     }
-    if (!PROJECT_TYPES.includes(projectType as (typeof PROJECT_TYPES)[number])) {
-      errs.projectType = 'Please choose a project type.';
+    if (company.trim().length > 120) {
+      errs.company = 'Company name must be 120 characters or fewer.';
+    }
+    if (!service) {
+      errs.service = 'Please select a service.';
     }
     if (message.trim().length < 10 || message.trim().length > 4000) {
-      errs.message = 'Please describe your project or problem (10 to 4000 characters).';
+      errs.message =
+        'Please share details about your project (at least 10 characters).';
     }
     return errs;
   };
 
-  const buildMailtoHref = () => {
-    const subject = `[NOVJAX Inquiry] ${projectType} — ${fullName.trim() || 'Website Visitor'}`;
-    const body = [
-      `Name: ${fullName.trim()}`,
-      `Email: ${email.trim()}`,
-      `Project Type: ${projectType}`,
-      '',
-      'Message:',
-      message.trim(),
-    ].join('\n');
-    return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(OFFICIAL_EMAIL);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      setCopiedEmail(false);
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setServerFeedback('');
-    setShowMailtoFallback(false);
+    setFeedback('');
+    setShowDirectFallback(false);
 
-    const clientErrors = validateClient();
-    if (Object.keys(clientErrors).length > 0) {
-      setFieldErrors(clientErrors);
+    const errs = validate();
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
       setStatus('error');
-      setServerFeedback('Please review the highlighted required fields below.');
+      setFeedback('Please check the highlighted fields and try again.');
       return;
     }
 
@@ -153,13 +147,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: fullName.trim(),
-          email: email.trim(),
-          projectType,
+          email: email.trim().toLowerCase(),
+          company: company.trim() || undefined,
+          service: service || undefined,
+          budget: budget || undefined,
           message: message.trim(),
           website: websiteHoneypot,
         }),
@@ -172,28 +166,31 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           setFieldErrors(data.errors);
         }
         setStatus('error');
-        setShowMailtoFallback(response.status >= 500 || Boolean(data?.emailNotConfigured));
-        setServerFeedback(
+        setShowDirectFallback(true);
+        setFeedback(
           data?.message ||
-            `Unable to deliver your inquiry automatically right now. You can open a pre-filled email below or write to ${OFFICIAL_EMAIL}.`
+            'Could not send automatically right now. You can send your inquiry directly via WhatsApp below.',
         );
         return;
       }
 
       setStatus('success');
-      setDeliveryMode(data.deliveryMode === 'email' ? 'email' : 'stored');
-      setServerFeedback(
-        data.message || 'Thank you. Your inquiry has been received.'
+      setFeedback(
+        data.message ||
+          'Thank you for reaching out. We have received your inquiry and will follow up shortly.',
       );
       setFullName('');
       setEmail('');
+      setCompany('');
+      setService('');
+      setBudget('');
       setMessage('');
       setWebsiteHoneypot('');
     } catch {
       setStatus('error');
-      setShowMailtoFallback(true);
-      setServerFeedback(
-        `Network error while reaching the server. You can open your pre-filled message in your email app below or write directly to ${OFFICIAL_EMAIL}.`
+      setShowDirectFallback(true);
+      setFeedback(
+        'Network error while submitting. You can send your inquiry directly via WhatsApp below.',
       );
     }
   };
@@ -201,195 +198,135 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <section
       id="contact"
-      className="bg-white text-[#080F1C] py-20 sm:py-28"
+      aria-labelledby="contact-heading"
+      className="bg-nj-surface-soft py-20 sm:py-28 border-b border-nj-border transition-colors"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* LEFT COLUMN */}
           <div className="lg:col-span-5 space-y-8">
-            <div>
-              <p className="text-sm font-semibold text-[#2563EB] mb-3">
-                Contact &amp; Collaboration
+            <div className="space-y-4">
+              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-nj-accent-text">
+                GET IN TOUCH
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
-                Let&apos;s Build Something Together.
+              <h2
+                id="contact-heading"
+                className="text-3xl sm:text-4xl font-bold tracking-tight text-nj-text leading-[1.12] text-balance"
+              >
+                Let&rsquo;s build something meaningful.
               </h2>
-              <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-                Looking to build a startup product, automate a workflow, or
-                establish your brand design? Tell us about your goals.
+              <p className="text-base text-nj-secondary leading-relaxed max-w-md">
+                Share your goals, timeline, or technical challenge. Whether you
+                are launching a new product or automating workflows, we would
+                gladly discuss how NOVJAX can help.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6 space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex items-start gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-500">
-                      Email
-                    </p>
-                    <a
-                      href={`mailto:${OFFICIAL_EMAIL}`}
-                      className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors break-all"
-                    >
-                      {OFFICIAL_EMAIL}
-                    </a>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-xs font-medium text-slate-600 hover:text-[#080F1C] transition-colors shrink-0 cursor-pointer"
-                  aria-label="Copy email address"
+            <div className="space-y-3 border-t border-nj-border pt-7">
+              {hasEmail && (
+                <a
+                  href={`mailto:${OFFICIAL_EMAIL}`}
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-nj-border bg-nj-surface px-4 py-3.5 hover:border-nj-accent-border transition-colors duration-150"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-200">
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shrink-0">
-                  <MessageCircle className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-slate-500">
-                    WhatsApp
-                  </p>
-                  {whatsappUrl ? (
-                    <div className="flex flex-col items-start gap-1">
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
-                      >
-                        Chat on WhatsApp
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                      <a
-                        href={`tel:+${OFFICIAL_PHONE_NUMBER}`}
-                        className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
-                      >
-                        {OFFICIAL_PHONE_DISPLAY}
-                      </a>
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-nj-accent-soft text-nj-accent-text flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-nj-muted">Email</p>
+                      <p className="text-sm font-semibold text-nj-text truncate">
+                        {OFFICIAL_EMAIL}
+                      </p>
                     </div>
-                  ) : (
-                    <a
-                      href={`tel:+${OFFICIAL_PHONE_NUMBER}`}
-                      className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
-                    >
+                  </div>
+                  <ArrowRight
+                    className="w-4 h-4 text-nj-muted group-hover:text-nj-accent-text group-hover:translate-x-0.5 transition-[color,transform] duration-150 shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
+
+              <a
+                href={directWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-nj-border bg-nj-surface px-4 py-3.5 hover:border-nj-accent-border transition-colors duration-150"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="w-9 h-9 rounded-lg bg-[#16A34A]/10 text-[#16A34A] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-nj-muted">
+                      WhatsApp
+                    </p>
+                    <p className="text-sm font-semibold text-nj-text tabular-nums truncate">
                       {OFFICIAL_PHONE_DISPLAY}
-                    </a>
-                  )}
+                    </p>
+                  </div>
                 </div>
-              </div>
+                <ArrowRight
+                  className="w-4 h-4 text-nj-muted group-hover:text-nj-accent-text group-hover:translate-x-0.5 transition-[color,transform] duration-150 shrink-0"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
 
-              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-200">
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
-                  <Linkedin className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-slate-500">
-                    LinkedIn
-                  </p>
-                  {linkedinUrl ? (
-                    <a
-                      href={linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
-                    >
-                      Connect on LinkedIn
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleRequestChannel('LinkedIn')}
-                      className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors cursor-pointer text-left"
-                    >
-                      Connect via LinkedIn inquiry
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-200">
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">
-                    Location
-                  </p>
-                  <p className="text-sm font-semibold text-[#080F1C]">
-                    Sri Lanka · Collaborating Globally
-                  </p>
-                </div>
-              </div>
+            <div className="space-y-3 pt-1">
+              <p className="text-xs font-semibold text-nj-muted">
+                Follow NOVJAX
+              </p>
+              <SocialLinks
+                hideUnconfigured
+                ariaLabel="Verified NOVJAX social media profiles"
+              />
             </div>
           </div>
 
+          {/* RIGHT COLUMN */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-8">
+            <div className="rounded-xl border border-nj-border bg-nj-surface p-6 sm:p-8 lg:p-9 transition-colors">
               {status === 'success' ? (
-                <div className="py-8 space-y-5" role="status" aria-live="polite">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
-                    <CheckCircle2 className="w-6 h-6" />
+                <div
+                  className="py-8 space-y-5"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div className="w-11 h-11 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-xl font-bold text-[#080F1C]">
-                      {deliveryMode === 'email'
-                        ? 'Inquiry Sent'
-                        : 'Inquiry Recorded'}
+                    <h3 className="text-xl font-bold text-nj-text">
+                      Inquiry Received
                     </h3>
-                    <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                      {serverFeedback}
+                    <p className="text-sm sm:text-base text-nj-secondary leading-relaxed max-w-md">
+                      {feedback}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <a
+                      href={directWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 px-5 rounded-lg bg-nj-accent hover:bg-nj-accent-hover text-nj-accent-ink text-sm font-semibold transition-colors duration-150"
+                    >
+                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                      Chat on WhatsApp
+                    </a>
                     <button
                       type="button"
                       onClick={() => {
                         setStatus('idle');
-                        setServerFeedback('');
-                        setDeliveryMode(null);
+                        setFeedback('');
                       }}
-                      className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#080F1C] hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center justify-center px-5 rounded-lg border border-nj-border-strong bg-nj-bg hover:border-nj-accent-border text-nj-text text-sm font-semibold transition-colors duration-150 cursor-pointer"
                     >
                       Send Another Inquiry
                     </button>
-                    <a
-                      href={`mailto:${OFFICIAL_EMAIL}`}
-                      className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-sm font-semibold text-[#080F1C] transition-colors"
-                    >
-                      Email Directly
-                    </a>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="flex items-center justify-between gap-2 pb-1">
-                    <p className="text-xs text-[#64748B]">
-                      <span className="text-red-600 font-semibold" aria-hidden="true">
-                        *
-                      </span>{' '}
-                      Indicates required field
-                    </p>
-                  </div>
-
-                  {/* Honeypot field hidden from human visitors */}
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="contact-website">Website</label>
                     <input
@@ -403,24 +340,41 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     />
                   </div>
 
-                  {status === 'error' && serverFeedback && (
+                  {status === 'error' && feedback && (
                     <div
                       role="alert"
                       aria-live="assertive"
-                      className="rounded-xl border border-red-200 bg-red-50 px-4 py-3.5 space-y-3 text-sm text-red-900"
+                      className="rounded-lg border border-red-500/35 bg-red-500/10 px-4 py-3.5 space-y-3 text-sm text-nj-text"
                     >
-                      <div className="flex items-start gap-3">
-                        <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-700" />
-                        <span>{serverFeedback}</span>
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle
+                          className="w-4 h-4 mt-0.5 text-red-500 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{feedback}</span>
                       </div>
-                      {showMailtoFallback && (
-                        <div className="pl-7">
+                      {showDirectFallback && (
+                        <div className="flex flex-wrap gap-2.5 pl-6">
+                          {hasEmail && (
+                            <a
+                              href={buildPrefilledMailtoHref()}
+                              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-nj-border-strong bg-nj-surface hover:border-nj-accent-border px-4 text-xs font-semibold text-nj-text transition-colors"
+                            >
+                              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                              Send via Email
+                            </a>
+                          )}
                           <a
-                            href={buildMailtoHref()}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-red-300 hover:border-red-400 text-xs font-semibold text-red-900 transition-colors"
+                            href={buildPrefilledWhatsappHref()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] px-4 text-xs font-semibold text-white transition-colors"
                           >
-                            Open Pre-Filled Email in Mail App
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <MessageCircle
+                              className="w-3.5 h-3.5"
+                              aria-hidden="true"
+                            />
+                            Send via WhatsApp
                           </a>
                         </div>
                       )}
@@ -430,39 +384,35 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
-                        htmlFor="contact-full-name"
-                        className="block text-sm font-semibold text-[#080F1C] mb-1.5"
+                        htmlFor="contact-name"
+                        className="block text-sm font-medium text-nj-text mb-1.5"
                       >
-                        Full Name{' '}
-                        <span className="text-red-600" aria-hidden="true">
-                          *
-                        </span>
+                        Full Name
                       </label>
                       <input
-                        id="contact-full-name"
+                        id="contact-name"
                         name="fullName"
                         type="text"
                         required
-                        aria-required="true"
                         autoComplete="name"
-                        placeholder="Your full name"
+                        placeholder="Jane Doe"
                         value={fullName}
                         onChange={(e) => {
                           setFullName(e.target.value);
-                          if (fieldErrors.fullName) {
-                            setFieldErrors((prev) => ({ ...prev, fullName: undefined }));
-                          }
+                          clearError('fullName');
                         }}
                         aria-invalid={Boolean(fieldErrors.fullName)}
-                        aria-describedby={fieldErrors.fullName ? 'error-full-name' : undefined}
-                        className={`w-full min-h-[44px] rounded-lg border px-3.5 py-2.5 text-sm text-[#080F1C] placeholder:text-slate-400 bg-white transition-colors ${
+                        aria-describedby={
+                          fieldErrors.fullName ? 'err-name' : undefined
+                        }
+                        className={`${inputBaseClass} ${
                           fieldErrors.fullName
-                            ? 'border-red-500 focus:border-red-600'
-                            : 'border-slate-300 focus:border-[#2563EB]'
+                            ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                            : 'border-nj-border-strong focus:border-nj-accent'
                         }`}
                       />
                       {fieldErrors.fullName && (
-                        <p id="error-full-name" className="mt-1.5 text-xs font-medium text-red-600">
+                        <p id="err-name" className="mt-1.5 text-xs text-red-500">
                           {fieldErrors.fullName}
                         </p>
                       )}
@@ -471,38 +421,34 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-sm font-semibold text-[#080F1C] mb-1.5"
+                        className="block text-sm font-medium text-nj-text mb-1.5"
                       >
-                        Email Address{' '}
-                        <span className="text-red-600" aria-hidden="true">
-                          *
-                        </span>
+                        Work Email
                       </label>
                       <input
                         id="contact-email"
                         name="email"
                         type="email"
                         required
-                        aria-required="true"
                         autoComplete="email"
-                        placeholder="you@company.com"
+                        placeholder="jane@company.com"
                         value={email}
                         onChange={(e) => {
                           setEmail(e.target.value);
-                          if (fieldErrors.email) {
-                            setFieldErrors((prev) => ({ ...prev, email: undefined }));
-                          }
+                          clearError('email');
                         }}
                         aria-invalid={Boolean(fieldErrors.email)}
-                        aria-describedby={fieldErrors.email ? 'error-email' : undefined}
-                        className={`w-full min-h-[44px] rounded-lg border px-3.5 py-2.5 text-sm text-[#080F1C] placeholder:text-slate-400 bg-white transition-colors ${
+                        aria-describedby={
+                          fieldErrors.email ? 'err-email' : undefined
+                        }
+                        className={`${inputBaseClass} ${
                           fieldErrors.email
-                            ? 'border-red-500 focus:border-red-600'
-                            : 'border-slate-300 focus:border-[#2563EB]'
+                            ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                            : 'border-nj-border-strong focus:border-nj-accent'
                         }`}
                       />
                       {fieldErrors.email && (
-                        <p id="error-email" className="mt-1.5 text-xs font-medium text-red-600">
+                        <p id="err-email" className="mt-1.5 text-xs text-red-500">
                           {fieldErrors.email}
                         </p>
                       )}
@@ -511,116 +457,214 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                   <div>
                     <label
-                      htmlFor="contact-project-type"
-                      className="block text-sm font-semibold text-[#080F1C] mb-1.5"
+                      htmlFor="contact-company"
+                      className="flex items-baseline justify-between text-sm font-medium text-nj-text mb-1.5"
                     >
-                      Project Type{' '}
-                      <span className="text-red-600" aria-hidden="true">
-                        *
+                      <span>Company / Organization</span>
+                      <span className="text-xs font-normal text-nj-muted">
+                        Optional
                       </span>
                     </label>
-                    <select
-                      id="contact-project-type"
-                      name="projectType"
-                      required
-                      aria-required="true"
-                      value={projectType}
+                    <input
+                      id="contact-company"
+                      name="company"
+                      type="text"
+                      autoComplete="organization"
+                      maxLength={120}
+                      placeholder="Your company or startup"
+                      value={company}
                       onChange={(e) => {
-                        setProjectType(e.target.value);
-                        if (fieldErrors.projectType) {
-                          setFieldErrors((prev) => ({ ...prev, projectType: undefined }));
-                        }
+                        setCompany(e.target.value);
+                        clearError('company');
                       }}
-                      aria-invalid={Boolean(fieldErrors.projectType)}
+                      aria-invalid={Boolean(fieldErrors.company)}
                       aria-describedby={
-                        fieldErrors.projectType ? 'error-project-type' : undefined
+                        fieldErrors.company ? 'err-company' : undefined
                       }
-                      className={`w-full min-h-[44px] rounded-lg border px-3.5 py-2.5 text-sm text-[#080F1C] bg-white transition-colors ${
-                        fieldErrors.projectType
-                          ? 'border-red-500 focus:border-red-600'
-                          : 'border-slate-300 focus:border-[#2563EB]'
+                      className={`${inputBaseClass} ${
+                        fieldErrors.company
+                          ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                          : 'border-nj-border-strong focus:border-nj-accent'
                       }`}
-                    >
-                      {PROJECT_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
-                    {fieldErrors.projectType && (
-                      <p id="error-project-type" className="mt-1.5 text-xs font-medium text-red-600">
-                        {fieldErrors.projectType}
+                    />
+                    {fieldErrors.company && (
+                      <p id="err-company" className="mt-1.5 text-xs text-red-500">
+                        {fieldErrors.company}
                       </p>
                     )}
                   </div>
 
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
                       <label
-                        htmlFor="contact-message"
-                        className="block text-sm font-semibold text-[#080F1C]"
+                        htmlFor="contact-service"
+                        className="block text-sm font-medium text-nj-text mb-1.5"
                       >
-                        Message{' '}
-                        <span className="text-red-600" aria-hidden="true">
-                          *
+                        Service Interested In
+                      </label>
+                      <select
+                        id="contact-service"
+                        name="service"
+                        required
+                        value={service}
+                        onChange={(e) => {
+                          setService(e.target.value);
+                          clearError('service');
+                        }}
+                        aria-invalid={Boolean(fieldErrors.service)}
+                        aria-describedby={
+                          fieldErrors.service ? 'err-service' : undefined
+                        }
+                        className={`${inputBaseClass} ${
+                          service ? 'text-nj-text' : 'text-nj-muted'
+                        } ${
+                          fieldErrors.service
+                            ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                            : 'border-nj-border-strong focus:border-nj-accent'
+                        }`}
+                      >
+                        <option
+                          value=""
+                          className="bg-nj-surface text-nj-secondary"
+                        >
+                          Select a service
+                        </option>
+                        {SERVICE_OPTIONS.map((option) => (
+                          <option
+                            key={option}
+                            value={option}
+                            className="bg-nj-surface text-nj-text"
+                          >
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                      {fieldErrors.service && (
+                        <p
+                          id="err-service"
+                          className="mt-1.5 text-xs text-red-500"
+                        >
+                          {fieldErrors.service}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-budget"
+                        className="flex items-baseline justify-between text-sm font-medium text-nj-text mb-1.5"
+                      >
+                        <span>Project Budget</span>
+                        <span className="text-xs font-normal text-nj-muted">
+                          Optional
                         </span>
                       </label>
-                      <span className="text-xs text-[#64748B] tabular-nums">
-                        {message.length} / 4000
-                      </span>
+                      <select
+                        id="contact-budget"
+                        name="budget"
+                        value={budget}
+                        onChange={(e) => {
+                          setBudget(e.target.value);
+                          clearError('budget');
+                        }}
+                        aria-invalid={Boolean(fieldErrors.budget)}
+                        aria-describedby={
+                          fieldErrors.budget ? 'err-budget' : undefined
+                        }
+                        className={`${inputBaseClass} tabular-nums ${
+                          budget ? 'text-nj-text' : 'text-nj-muted'
+                        } ${
+                          fieldErrors.budget
+                            ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                            : 'border-nj-border-strong focus:border-nj-accent'
+                        }`}
+                      >
+                        <option
+                          value=""
+                          className="bg-nj-surface text-nj-secondary"
+                        >
+                          Select budget range (USD)
+                        </option>
+                        {BUDGET_OPTIONS.map((option) => (
+                          <option
+                            key={option}
+                            value={option}
+                            className="bg-nj-surface text-nj-text"
+                          >
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                      {fieldErrors.budget && (
+                        <p
+                          id="err-budget"
+                          className="mt-1.5 text-xs text-red-500"
+                        >
+                          {fieldErrors.budget}
+                        </p>
+                      )}
                     </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-details"
+                      className="block text-sm font-medium text-nj-text mb-1.5"
+                    >
+                      Project Details
+                    </label>
                     <textarea
-                      id="contact-message"
+                      id="contact-details"
                       name="message"
                       required
-                      aria-required="true"
-                      rows={5}
+                      rows={4}
                       maxLength={4000}
-                      placeholder="Describe the problem you're solving, key features or design deliverables needed, and your timeline..."
+                      placeholder="Briefly describe what you are looking to build, key goals, and preferred timeline."
                       value={message}
                       onChange={(e) => {
                         setMessage(e.target.value);
-                        if (fieldErrors.message) {
-                          setFieldErrors((prev) => ({ ...prev, message: undefined }));
-                        }
+                        clearError('message');
                       }}
                       aria-invalid={Boolean(fieldErrors.message)}
-                      aria-describedby={fieldErrors.message ? 'error-message' : undefined}
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#080F1C] placeholder:text-slate-400 bg-white transition-colors resize-y ${
+                      aria-describedby={
+                        fieldErrors.message ? 'err-details' : undefined
+                      }
+                      className={`w-full rounded-lg border px-4 py-3 text-sm text-nj-text placeholder:text-nj-muted bg-nj-bg transition-colors duration-150 resize-y focus:outline-none focus:ring-2 focus:ring-nj-accent/25 ${
                         fieldErrors.message
-                          ? 'border-red-500 focus:border-red-600'
-                          : 'border-slate-300 focus:border-[#2563EB]'
+                          ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                          : 'border-nj-border-strong focus:border-nj-accent'
                       }`}
                     />
                     {fieldErrors.message && (
-                      <p id="error-message" className="mt-1.5 text-xs font-medium text-red-600">
+                      <p
+                        id="err-details"
+                        className="mt-1.5 text-xs text-red-500"
+                      >
                         {fieldErrors.message}
                       </p>
                     )}
                   </div>
 
-                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <p className="text-xs text-[#64748B]">
-                      All inquiries are kept confidential.
-                    </p>
-                    <button
-                      type="submit"
-                      disabled={status === 'submitting'}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
-                    >
-                      {status === 'submitting' ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Send Inquiry
-                          <Send className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
-                  </div>
+                  <button
+                    type="submit"
+                    disabled={status === 'submitting'}
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-nj-accent hover:bg-nj-accent-hover disabled:opacity-60 px-6 py-3 text-sm sm:text-base font-semibold text-nj-accent-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nj-accent"
+                  >
+                    {status === 'submitting' ? (
+                      <>
+                        <Loader2
+                          className="w-4 h-4 animate-spin"
+                          aria-hidden="true"
+                        />
+                        Submitting Inquiry...
+                      </>
+                    ) : (
+                      <>
+                        Submit Inquiry
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
                 </form>
               )}
             </div>

@@ -3,41 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NOVJAX — Technology &amp; Creative Solutions</title>
+    <title>NOVJAX — Turning Ideas Into Digital Solutions</title>
     <meta
       name="description"
-      content="NOVJAX builds startup MVPs, custom web applications, AI workflows, and brand identities for growing businesses from Sri Lanka."
+      content="NOVJAX builds modern software, intelligent digital experiences and creative solutions that help businesses turn ideas into reality."
     />
-    <meta name="theme-color" content="#080F1C" />
+    <meta
+      name="keywords"
+      content="NOVJAX, Software Development, AI Solutions, Automation, Mobile App Development, UI/UX Design, Brand Identity"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FAFAF8" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('novjax-theme-v2');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0A0A0F');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://novjax.com/" />
     <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
     <link rel="apple-touch-icon" href="/favicon.jpg" />
 
+    <!-- Open Graph -->
     <meta property="og:site_name" content="NOVJAX" />
     <meta
       property="og:title"
-      content="NOVJAX — Technology &amp; Creative Solutions"
+      content="NOVJAX — Turning Ideas Into Digital Solutions"
     />
     <meta
       property="og:description"
-      content="NOVJAX builds startup MVPs, custom web applications, AI workflows, and brand identities for growing businesses from Sri Lanka."
+      content="NOVJAX builds modern software, intelligent digital experiences and creative solutions that help businesses turn ideas into reality."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://novjax.com/" />
     <meta property="og:image" content="https://novjax.com/favicon.jpg" />
-    <meta property="og:image:alt" content="NOVJAX N emblem logo" />
+    <meta property="og:image:alt" content="NOVJAX logo mark" />
 
+    <!-- X / Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="NOVJAX — Technology &amp; Creative Solutions"
+      content="NOVJAX — Turning Ideas Into Digital Solutions"
     />
     <meta
       name="twitter:description"
-      content="NOVJAX builds startup MVPs, custom web applications, AI workflows, and brand identities for growing businesses from Sri Lanka."
+      content="NOVJAX builds modern software, intelligent digital experiences and creative solutions that help businesses turn ideas into reality."
     />
     <meta name="twitter:image" content="https://novjax.com/favicon.jpg" />
-    <meta name="twitter:image:alt" content="NOVJAX N emblem logo" />
+    <meta name="twitter:image:alt" content="NOVJAX logo mark" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,31 +67,108 @@
       rel="stylesheet"
     />
 
+    <!-- Accurate Organization Schema -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
+        "@type": "Organization",
+        "@id": "https://novjax.com/#organization",
         "name": "NOVJAX",
         "url": "https://novjax.com/",
         "logo": "https://novjax.com/favicon.jpg",
-        "description": "NOVJAX is a Sri Lankan software and creative solutions company helping startups and businesses build digital products, AI workflows, and distinctive brand identities.",
-        "slogan": "Beyond Innovation. Building the Future.",
+        "telephone": "+94704896719",
+        "description": "NOVJAX builds modern software, intelligent digital experiences and creative solutions that help businesses turn ideas into reality.",
+        "knowsAbout": [
+          "Software Development",
+          "AI Solutions & Automation",
+          "Mobile Application Development",
+          "UI/UX Design",
+          "Brand Identity"
+        ],
         "founder": {
           "@type": "Person",
-          "name": "Sivaraja Pratheep",
-          "jobTitle": "Co-Founder"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "LK"
-        },
-        "email": "novjax@gmail.com",
-        "telephone": "+94704896719"
+          "name": "Sivaraja Pratheep"
+        }
       }
     </script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="bg-[#FAFAF8] text-[#0A0A0F]">
+    <!-- Crawlable static HTML aligned with React structure; replaced immediately on load -->
+    <div id="root">
+      <header>
+        <a href="/">NOVJAX</a>
+        <nav aria-label="Primary Navigation">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#approach">Approach</a>
+          <a href="#contact">Get in Touch</a>
+        </nav>
+      </header>
+      <main>
+        <section id="home">
+          <h1>Turning Ideas Into Digital Solutions.</h1>
+          <p>
+            NOVJAX builds modern software, intelligent digital experiences and
+            creative solutions that help businesses turn ideas into reality.
+          </p>
+          <p>
+            <a href="#projects">Explore Our Projects</a> |
+            <a href="#contact">Get in Touch</a>
+          </p>
+        </section>
+
+        <section id="about">
+          <h2>About NOVJAX</h2>
+          <p>
+            NOVJAX is a software development and digital solutions brand started
+            to turn real-world ideas into dependable software products, useful
+            automation, and clear design.
+          </p>
+        </section>
+
+        <section id="services">
+          <h2>What We Do</h2>
+          <ul>
+            <li><strong>Software Development:</strong> Custom web applications, backend APIs, and scalable business tools.</li>
+            <li><strong>AI Solutions &amp; Automation:</strong> Practical automation workflows, document processing, and chat-based tools.</li>
+            <li><strong>Mobile Application Development:</strong> Cross-platform iOS and Android apps with cloud synchronization.</li>
+            <li><strong>UI/UX Design:</strong> Clear interfaces, wireframes, and interactive prototypes.</li>
+            <li><strong>Brand Identity:</strong> Cohesive visual systems, typography, and brand marks.</li>
+          </ul>
+        </section>
+
+        <section id="projects">
+          <h2>Selected Projects</h2>
+          <ul>
+            <li><strong>GameHub (Mobile Application):</strong> Cross-platform game discovery and library app built with Flutter and Firebase.</li>
+            <li><strong>GasGuard IoT (IoT &amp; Embedded Systems):</strong> Automated LPG gas leak detection and solenoid valve shutoff system.</li>
+            <li><strong>Campus Marketplace (Web &amp; Mobile Platform):</strong> Peer-to-peer marketplace with authenticated accounts, listings, and search.</li>
+            <li><strong>Telegram OCR, PDF &amp; QR Bots (AI &amp; Automation):</strong> Chat-based automation tools for OCR text extraction, PDF processing, and QR generation.</li>
+          </ul>
+        </section>
+
+        <section id="approach">
+          <h2>Our Approach</h2>
+          <ol>
+            <li><strong>01 Discover:</strong> Understand the problem, user needs, goals, and technical constraints.</li>
+            <li><strong>02 Design:</strong> Shape clear wireframes, user flows, and interface layouts.</li>
+            <li><strong>03 Develop:</strong> Write clean, maintainable code with structured testing.</li>
+            <li><strong>04 Deliver:</strong> Deploy carefully and hand over a dependable finished solution.</li>
+          </ol>
+        </section>
+
+        <section id="contact">
+          <h2>Start a conversation.</h2>
+          <p>WhatsApp: <a href="https://wa.me/94704896719">+94 70 489 6719</a></p>
+        </section>
+      </main>
+      <footer>
+        <p>© 2026 NOVJAX. All rights reserved.</p>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      </footer>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

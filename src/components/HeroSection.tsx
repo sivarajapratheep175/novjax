@@ -2,59 +2,58 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
-  onStartProject: () => void;
-  onExploreOurWork: () => void;
+  onExploreProjects: () => void;
+  onGetInTouch: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  onStartProject,
-  onExploreOurWork,
-}) => {
-  return (
-    <section
-      id="home"
-      className="relative overflow-hidden bg-[#080F1C] text-white border-b border-white/10"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] sm:h-[540px] sm:w-[540px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.2)_0%,rgba(124,58,237,0.1)_38%,transparent_72%)] blur-2xl"
-      />
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-        <div className="max-w-4xl space-y-6 sm:space-y-7">
-          <p className="text-sm font-semibold text-[#60A5FA]">
-            Technology &amp; Creative Solutions
-          </p>
+  onExploreProjects,
+  onGetInTouch,
+}) => (
+  <section
+    id="home"
+    className="relative overflow-hidden bg-nj-bg border-b border-nj-border transition-colors"
+  >
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 novjax-hero-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
+    />
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.08] text-balance">
-            Turning Ideas Into Digital Solutions.
-          </h1>
+    <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32">
+      <div className="max-w-3xl space-y-6 sm:space-y-8 novjax-reveal">
+        <p className="text-sm font-semibold text-nj-accent-text tracking-wide">
+          NOVJAX
+        </p>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-            We help startups, entrepreneurs, and businesses transform ideas into
-            practical digital products, reliable software systems, and
-            thoughtful creative design.
-          </p>
+        <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight text-nj-text leading-[1.06] text-balance">
+          Turning Ideas Into{' '}
+          <span className="novjax-gradient-text">Digital Solutions.</span>
+        </h1>
 
-          {/* <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 pt-2">
-            <button
-              type="button"
-              onClick={onStartProject}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3.5 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Start a Project
-              <ArrowRight aria-hidden="true" className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onExploreOurWork}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3.5 rounded-lg border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Explore Our Work
-              <ArrowRight aria-hidden="true" className="w-4 h-4" />
-            </button>
-          </div> */}
+        <p className="text-base sm:text-lg text-nj-secondary leading-relaxed max-w-2xl">
+          NOVJAX builds modern software, intelligent digital experiences and
+          creative solutions that help businesses turn ideas into reality.
+        </p>
+
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
+          <button
+            type="button"
+            onClick={onExploreProjects}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-lg bg-nj-accent hover:bg-nj-accent-hover text-nj-accent-ink text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Explore Our Projects
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onGetInTouch}
+            className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-lg border border-nj-border-strong bg-nj-surface hover:border-nj-accent-border text-nj-text text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Get in Touch
+          </button>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

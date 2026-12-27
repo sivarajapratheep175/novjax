@@ -1,22 +1,17 @@
 import React from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { CoreCapabilitiesSection } from './components/CoreCapabilitiesSection';
-import { SelectedProjectsSection } from './components/SelectedProjectsSection';
-import { ExperienceStatsSection } from './components/ExperienceStatsSection';
-import { WhatWeDoSection } from './components/WhatWeDoSection';
-import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
-import {
-  LatestUpdatesSection,
-  UserFeedbackSection,
-} from './components/HomepageContentSections';
+import { WhatWeDoSection } from './components/WhatWeDoSection';
+import { SelectedProjectsSection } from './components/SelectedProjectsSection';
+import { HowWeWorkSection } from './components/HowWeWorkSection';
+import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { LegalPage } from './components/LegalPage';
 import { NotFoundPage } from './components/NotFoundPage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
-import { OFFICIAL_EMAIL } from './config/contactInfo';
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -46,57 +41,43 @@ export default function App() {
   }
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleSelectService = (projectType: string, serviceTitle: string) => {
-    const subject = `Project enquiry: ${serviceTitle}`;
-    const body = `Hello NOVJAX,\n\nI would like to discuss ${serviceTitle} for our project.\nProject type: ${projectType}`;
-    window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <ErrorBoundary>
-    <div className="min-h-screen bg-white text-[#080F1C] flex flex-col selection:bg-[#2563EB] selection:text-white">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#080F1C] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
-      >
-        Skip to main content
-      </a>
+      <div className="min-h-screen bg-nj-bg text-nj-text flex flex-col selection:bg-nj-accent selection:text-nj-accent-ink">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-nj-accent focus:text-nj-accent-ink focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
 
-      <ScrollProgressBar />
+        <ScrollProgressBar />
 
-      <Navbar />
+        <Navbar />
 
-      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
-        <HeroSection
-          onStartProject={() => scrollToSection('contact')}
-          onExploreOurWork={() => scrollToSection('projects')}
-        />
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-grow focus:outline-none"
+        >
+          <HeroSection
+            onExploreProjects={() => scrollToSection('projects')}
+            onGetInTouch={() => scrollToSection('contact')}
+          />
+          <AboutSection />
+          <WhatWeDoSection />
+          <SelectedProjectsSection />
+          <HowWeWorkSection />
+          <ContactSection />
+        </main>
 
-        <CoreCapabilitiesSection />
+        <Footer />
 
-        <SelectedProjectsSection />
-
-        <ExperienceStatsSection />
-
-        <WhatWeDoSection onSelectService={handleSelectService} />
-
-        <HowWeWorkSection />
-
-        {/* <UserFeedbackSection /> */}
-
-        {/* <LatestUpdatesSection /> */}
-
-        <AboutSection />
-      </main>
-
-      <Footer />
-    </div>
+        <FloatingWhatsApp />
+      </div>
     </ErrorBoundary>
   );
 }
