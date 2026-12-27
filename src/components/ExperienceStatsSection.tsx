@@ -162,7 +162,7 @@ export const ExperienceStatsSection: React.FC = () => {
       className="bg-[#080F1C] text-white py-14 sm:py-16 border-b border-white/10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3B82F6] mb-6 sm:mb-8">
+        <h2 className="text-sm font-semibold text-[#60A5FA] mb-6 sm:mb-8">
           Actual Experience
         </h2>
 
@@ -178,7 +178,7 @@ export const ExperienceStatsSection: React.FC = () => {
                   : 'opacity-0 translate-y-4'
               }`}
             >
-              <div className="text-4xl sm:text-5xl font-bold tracking-tight text-[#3B82F6] tabular-nums shrink-0 min-w-[5.25rem] sm:min-w-[6rem]">
+              <div className="text-4xl sm:text-5xl font-bold tracking-tight text-[#60A5FA] tabular-nums shrink-0 min-w-[5.25rem] sm:min-w-[6rem]">
                 <AnimatedCounter
                   target={stat.count}
                   suffix={stat.suffix}

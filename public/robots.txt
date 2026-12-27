@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://splanjox.com/sitemap.xml
+Sitemap: https://novjax.com/sitemap.xml

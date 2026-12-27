@@ -70,7 +70,7 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-2xl mb-12 sm:mb-14">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
+      <p className="text-sm font-semibold text-[#2563EB] mb-3">
         {label}
       </p>
       <h2
@@ -197,7 +197,7 @@ export const UserFeedbackSection: React.FC = () => (
   >
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeading
-        label="WHAT PEOPLE SAY"
+        label="What People Say"
         title="Feedback That Matters."
         description=""
         headingId="feedback-heading"
@@ -266,8 +266,8 @@ export const LatestUpdatesSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          label="LATEST UPDATES"
-          title="What's New at SPLANJOX?"
+          label="Latest Updates"
+          title="What's New at NOVJAX?"
           description=""
           headingId="updates-heading"
         />
@@ -353,7 +353,7 @@ export const OurPartnersSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          label="OUR PARTNERS"
+          label="Our Partners"
           title="Building Together."
           headingId="partners-heading"
         />

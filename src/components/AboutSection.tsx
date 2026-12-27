@@ -33,8 +33,8 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
-                About SPLANJOX
+              <p className="text-sm font-semibold text-[#2563EB] mb-3">
+                About NOVJAX
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
                 Building Technology With Purpose.
@@ -42,7 +42,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             <p className="text-base text-[#64748B] leading-relaxed">
-              SPLANJOX is an independent technology and software company
+              NOVJAX is an independent technology and software company
               originating from Sri Lanka with a long-term global perspective.
               Today, we focus on helping startups and entrepreneurs turn early
               ideas into dependable, well-engineered digital products.
@@ -53,7 +53,8 @@ export const AboutSection: React.FC = () => {
                 <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
                   <img
                     src="/assets/aistudio/ProfilePic_615d4b7a.jpg"
-                    alt="Sivaraja Pratheep, Founder of SPLANJOX"
+                    alt="Sivaraja Pratheep, Co-Founder of NOVJAX"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -79,22 +80,24 @@ export const AboutSection: React.FC = () => {
 
           <div className="lg:col-span-7">
             <figure className="rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C] flex items-center justify-center p-10 sm:p-16">
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C] flex flex-col items-center justify-center gap-5 sm:gap-6 p-8 sm:p-14">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(37,99,235,0.22)_0%,rgba(124,58,237,0.12)_35%,transparent_72%)]"
+                />
+                <img
+                  src="/favicon.jpg"
+                  alt="NOVJAX emblem"
+                  className="relative h-20 w-20 sm:h-28 sm:w-28 object-contain mix-blend-screen select-none"
+                />
                 <img
                   src="/assets/aistudio/Name.png"
-                  alt="SPLANJOX"
-                  className="w-full max-w-[320px] sm:max-w-[380px] h-auto object-contain select-none"
+                  alt="NOVJAX wordmark"
+                  className="relative w-full max-w-[240px] sm:max-w-[320px] h-auto object-contain mix-blend-screen select-none"
                 />
-                {/* <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  aria-label="SPLANJOX introduction video"
-                  className="h-full w-full object-contain"
-                >
-                  <source src="/assets/aistudio/SPLANJO.mp4" type="video/mp4" />
-                  Your browser does not support embedded videos.
-                </video> */}
+                <p className="relative text-xs sm:text-sm font-medium text-slate-300 tracking-wide text-center">
+                  Beyond Innovation. Building the Future.
+                </p>
               </div>
             </figure>
           </div>
@@ -112,7 +115,7 @@ export const AboutSection: React.FC = () => {
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-[#2563EB] mb-2">
+                  <h3 className="text-sm font-semibold text-[#2563EB] mb-2">
                     {pillar.title}
                   </h3>
                   <p className="text-base font-medium text-[#080F1C] leading-relaxed">

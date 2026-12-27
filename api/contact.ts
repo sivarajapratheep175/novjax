@@ -170,12 +170,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const inquiryId = randomUUID();
   const createdAt = new Date().toISOString();
   const fromEmail =
-    process.env.CONTACT_FROM_EMAIL?.trim() || 'SPLANJOX Website <onboarding@resend.dev>';
+    process.env.CONTACT_FROM_EMAIL?.trim() || 'NOVJAX Website <onboarding@resend.dev>';
   const toEmail =
     process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL;
 
   const textBody = [
-    'New project inquiry via SPLANJOX website',
+    'New project inquiry via NOVJAX website',
     '',
     `Inquiry ID: ${inquiryId}`,
     `Name: ${fullName}`,
@@ -198,7 +198,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         from: fromEmail,
         to: [toEmail],
         reply_to: email,
-        subject: `[SPLANJOX Inquiry] ${projectType} — ${fullName}`,
+        subject: `[NOVJAX Inquiry] ${projectType} — ${fullName}`,
         text: textBody,
       }),
     });
@@ -219,7 +219,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ok: true,
       inquiryId,
       deliveryMode: 'email',
-      message: 'Thank you. Your inquiry has been received and emailed to SPLANJOX.',
+      message: 'Thank you. Your inquiry has been received and emailed to NOVJAX.',
     });
   } catch (err) {
     console.error('Resend relay exception:', err);

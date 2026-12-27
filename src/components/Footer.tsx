@@ -30,11 +30,17 @@ export const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/favicon.jpg"
+                alt=""
+                aria-hidden="true"
+                className="h-8 w-8 object-contain mix-blend-screen shrink-0"
+              />
               <img
                 src="/assets/aistudio/Name.png"
-                alt="novjax"
-                className="h-8 w-auto max-w-[180px] object-contain"
+                alt="NOVJAX"
+                className="h-6 w-auto max-w-[156px] object-contain mix-blend-screen"
               />
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -45,7 +51,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-white">
+            <h2 className="text-sm font-semibold text-white">
               Navigation
             </h2>
             <ul className="space-y-2">
@@ -70,7 +76,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-white">
+            <h2 className="text-sm font-semibold text-white">
               Connect
             </h2>
             <ul className="space-y-2.5 text-sm text-slate-400">
@@ -134,7 +140,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>&copy; {new Date().getFullYear()} novjax</p>
+          <p>&copy; {new Date().getFullYear()} NOVJAX. All rights reserved.</p>
           <nav
             aria-label="Legal"
             className="flex flex-wrap items-center gap-x-6 gap-y-2"

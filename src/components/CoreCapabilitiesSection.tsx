@@ -30,7 +30,7 @@ export const CoreCapabilitiesSection: React.FC = () => (
   >
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mb-10 sm:mb-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
+        <p className="text-sm font-semibold text-[#2563EB] mb-3">
           Core Capabilities
         </p>
         <h2

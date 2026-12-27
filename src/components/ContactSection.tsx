@@ -70,7 +70,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const handleRequestChannel = (channelName: 'WhatsApp' | 'LinkedIn') => {
     setProjectType('Technical Consultation');
     setMessage(
-      `Hello SPLANJOX,\n\nPlease share your direct ${channelName} link so we can connect regarding a project.`
+      `Hello NOVJAX,\n\nPlease share your direct ${channelName} link so we can connect regarding a project.`
     );
     setStatus('idle');
     const messageEl = document.getElementById('contact-message');
@@ -112,7 +112,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   const buildMailtoHref = () => {
-    const subject = `[SPLANJOX Inquiry] ${projectType} — ${fullName.trim() || 'Website Visitor'}`;
+    const subject = `[NOVJAX Inquiry] ${projectType} — ${fullName.trim() || 'Website Visitor'}`;
     const body = [
       `Name: ${fullName.trim()}`,
       `Email: ${email.trim()}`,
@@ -207,7 +207,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
+              <p className="text-sm font-semibold text-[#2563EB] mb-3">
                 Contact &amp; Collaboration
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
@@ -226,7 +226,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <p className="text-xs font-semibold text-slate-500">
                       Email
                     </p>
                     <a
@@ -263,7 +263,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <MessageCircle className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold text-slate-500">
                     WhatsApp
                   </p>
                   {whatsappUrl ? (
@@ -300,7 +300,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <Linkedin className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold text-slate-500">
                     LinkedIn
                   </p>
                   {linkedinUrl ? (
@@ -330,7 +330,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold text-slate-500">
                     Location
                   </p>
                   <p className="text-sm font-semibold text-[#080F1C]">

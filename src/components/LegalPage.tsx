@@ -22,7 +22,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     title: "Introduction",
     paragraphs: [
       <>
-        This Privacy Policy explains how SPLANJOX handles information when you
+        This Privacy Policy explains how NOVJAX handles information when you
         visit this website or contact us about our services. It applies to
         information submitted through the website contact form and to
         information you choose to share through the contact links on this site.
@@ -63,7 +63,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
       <>
         Contact form submissions are stored on the website server. If email
         forwarding is configured for the site, inquiry details are also sent
-        through Resend to the SPLANJOX contact email; otherwise, the inquiry is
+        through Resend to the NOVJAX contact email; otherwise, the inquiry is
         stored on the server without that automated forwarding. Email,
         messaging, and social platforms you choose to use process information
         under their own terms and privacy policies.
@@ -126,7 +126,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: [
       <>
         For questions about this policy or information you sent directly to
-        SPLANJOX, contact us using the details below. For information handled
+        NOVJAX, contact us using the details below. For information handled
         by a third-party service, you may also need to contact that provider.
       </>,
     ],
@@ -160,7 +160,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          splanjox.com
+          novjax.com
         </a>
       </>,
     ],
@@ -172,10 +172,10 @@ const TERMS_SECTIONS: LegalSection[] = [
     title: "Introduction",
     paragraphs: [
       <>
-        These Terms &amp; Conditions apply to your use of the SPLANJOX website.
-        The website provides information about SPLANJOX and its digital,
+        These Terms &amp; Conditions apply to your use of the NOVJAX website.
+        The website provides information about NOVJAX and its digital,
         software, and creative services. A separate written agreement may
-        govern any services commissioned from SPLANJOX.
+        govern any services commissioned from NOVJAX.
       </>,
     ],
   },
@@ -194,7 +194,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     paragraphs: [
       <>
         You may use the website for lawful purposes and to learn about or
-        enquire into SPLANJOX services. Do not misuse the website, interfere
+        enquire into NOVJAX services. Do not misuse the website, interfere
         with its operation, attempt unauthorized access, or submit unlawful,
         misleading, or harmful content through its forms.
       </>,
@@ -217,7 +217,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     paragraphs: [
       <>
         A project begins only on the basis of terms agreed between the client
-        and SPLANJOX. The written project agreement or scope of work should
+        and NOVJAX. The written project agreement or scope of work should
         define the deliverables, responsibilities, schedule, acceptance
         criteria, and any other project-specific conditions. If these website
         terms conflict with a signed project agreement, that agreement governs
@@ -240,7 +240,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     paragraphs: [
       <>
         Unless otherwise stated, website text, branding, graphics, and other
-        materials are owned by or used with permission by SPLANJOX and may not
+        materials are owned by or used with permission by NOVJAX and may not
         be copied, republished, or commercially used without permission or
         another legal basis. Ownership and permitted use of project-specific
         deliverables are determined by the applicable written project
@@ -255,7 +255,7 @@ const TERMS_SECTIONS: LegalSection[] = [
         You are responsible for the accuracy of information you submit and for
         having the right to share any content included in your enquiry. Do not
         send confidential or sensitive information through the website form
-        unless you have first agreed with SPLANJOX on an appropriate way to
+        unless you have first agreed with NOVJAX on an appropriate way to
         share it.
       </>,
     ],
@@ -266,7 +266,7 @@ const TERMS_SECTIONS: LegalSection[] = [
       <>
         The website may link to or use third-party services. Those services are
         operated independently and are subject to their own terms and
-        policies. SPLANJOX does not control their availability or content.
+        policies. NOVJAX does not control their availability or content.
       </>,
     ],
   },
@@ -276,7 +276,7 @@ const TERMS_SECTIONS: LegalSection[] = [
       <>
         Website information is provided for general information and may not
         always be complete or current. To the extent permitted by applicable
-        law, SPLANJOX is not responsible for loss arising solely from
+        law, NOVJAX is not responsible for loss arising solely from
         reliance on website information or temporary unavailability of the
         website. This section does not limit liability where such a limitation
         is not permitted by law or override terms in a project agreement.
@@ -298,7 +298,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     title: "Changes to Terms",
     paragraphs: [
       <>
-        SPLANJOX may update these terms by publishing a revised version on this
+        NOVJAX may update these terms by publishing a revised version on this
         page. The Last Updated date indicates when this page was most recently
         revised. Continued use of the website after an update means you use it
         subject to the revised terms.
@@ -335,25 +335,43 @@ const TERMS_SECTIONS: LegalSection[] = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          splanjox.com
+          novjax.com
         </a>
       </>,
     ],
   },
 ];
 
+function setMetaProperty(property: string, content: string) {
+  let tag = document.head.querySelector<HTMLMetaElement>(
+    `meta[property="${property}"]`,
+  );
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute("property", property);
+    document.head.appendChild(tag);
+  }
+  tag.content = content;
+}
+
+function setMetaName(name: string, content: string) {
+  let tag = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.name = name;
+    document.head.appendChild(tag);
+  }
+  tag.content = content;
+}
+
 function updateMetadata(title: string, description: string, canonical: string) {
   document.title = title;
-
-  let descriptionMeta = document.head.querySelector<HTMLMetaElement>(
-    'meta[name="description"]',
-  );
-  if (!descriptionMeta) {
-    descriptionMeta = document.createElement("meta");
-    descriptionMeta.name = "description";
-    document.head.appendChild(descriptionMeta);
-  }
-  descriptionMeta.content = description;
+  setMetaName("description", description);
+  setMetaName("twitter:title", title);
+  setMetaName("twitter:description", description);
+  setMetaProperty("og:title", title);
+  setMetaProperty("og:description", description);
+  setMetaProperty("og:url", canonical);
 
   let canonicalLink = document.head.querySelector<HTMLLinkElement>(
     'link[rel="canonical"]',
@@ -370,8 +388,8 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
   const isPrivacy = type === "privacy";
   const title = isPrivacy ? "Privacy Policy" : "Terms & Conditions";
   const description = isPrivacy
-    ? "Read the SPLANJOX Privacy Policy to understand what information the website collects and how enquiries are handled."
-    : "Read the SPLANJOX Terms & Conditions for the rules governing website use and project engagements.";
+    ? "Read the NOVJAX Privacy Policy to understand what information the website collects and how enquiries are handled."
+    : "Read the NOVJAX Terms & Conditions for the rules governing website use and project engagements.";
   const path = isPrivacy ? "/privacy-policy" : "/terms-and-conditions";
   const sections = isPrivacy ? PRIVACY_SECTIONS : TERMS_SECTIONS;
 
@@ -383,20 +401,48 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
     const previousCanonical = document.head.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]',
     )?.href;
+    const previousOgTitle = document.head.querySelector<HTMLMetaElement>(
+      'meta[property="og:title"]',
+    )?.content;
+    const previousOgDescription = document.head.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]',
+    )?.content;
+    const previousOgUrl = document.head.querySelector<HTMLMetaElement>(
+      'meta[property="og:url"]',
+    )?.content;
+    const previousTwitterTitle = document.head.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:title"]',
+    )?.content;
+    const previousTwitterDescription =
+      document.head.querySelector<HTMLMetaElement>(
+        'meta[name="twitter:description"]',
+      )?.content;
 
     updateMetadata(
-      `${title} | SPLANJOX`,
+      `${title} | NOVJAX`,
       description,
-      `https://splanjox.com${path}`,
+      `https://novjax.com${path}`,
     );
 
     return () => {
       document.title = previousTitle;
-      const descriptionMeta = document.head.querySelector<HTMLMetaElement>(
-        'meta[name="description"]',
-      );
-      if (descriptionMeta && previousDescription !== undefined) {
-        descriptionMeta.content = previousDescription;
+      if (previousDescription !== undefined) {
+        setMetaName("description", previousDescription);
+      }
+      if (previousTwitterTitle !== undefined) {
+        setMetaName("twitter:title", previousTwitterTitle);
+      }
+      if (previousTwitterDescription !== undefined) {
+        setMetaName("twitter:description", previousTwitterDescription);
+      }
+      if (previousOgTitle !== undefined) {
+        setMetaProperty("og:title", previousOgTitle);
+      }
+      if (previousOgDescription !== undefined) {
+        setMetaProperty("og:description", previousOgDescription);
+      }
+      if (previousOgUrl !== undefined) {
+        setMetaProperty("og:url", previousOgUrl);
       }
       const canonicalLink = document.head.querySelector<HTMLLinkElement>(
         'link[rel="canonical"]',
@@ -408,19 +454,29 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
   }, [description, path, title]);
 
   return (
-    <div className="min-h-screen bg-white text-[#080F1C] flex flex-col">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-white text-[#080F1C] flex flex-col selection:bg-[#2563EB] selection:text-white">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080F1C]/95 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <a href="/" className="inline-flex items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
+          <a
+            href="/"
+            aria-label="NOVJAX Home"
+            className="inline-flex items-center gap-2 shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+          >
+            <img
+              src="/favicon.jpg"
+              alt=""
+              aria-hidden="true"
+              className="h-8 w-8 object-contain mix-blend-screen shrink-0"
+            />
             <img
               src="/assets/aistudio/Name.png"
-              alt="SPLANJOX"
-              className="h-8 w-auto max-w-[180px] object-contain"
+              alt="NOVJAX"
+              className="h-6 w-auto max-w-[140px] sm:max-w-[156px] object-contain mix-blend-screen"
             />
           </a>
           <a
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#475569] hover:text-[#2563EB] transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to home
@@ -431,16 +487,16 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
       <main className="flex-grow">
         <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
           <div className="mb-10 sm:mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
-              SPLANJOX · Legal
+            <p className="text-sm font-semibold text-[#2563EB] mb-3">
+              NOVJAX · Legal
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#080F1C]">
               {title}
             </h1>
             <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#64748B]">
               {isPrivacy
-                ? "This page explains how information is handled when you browse the SPLANJOX website or get in touch with us."
-                : "These terms explain the conditions that apply when you use the SPLANJOX website and how separate project agreements relate to it."}
+                ? "This page explains how information is handled when you browse the NOVJAX website or get in touch with us."
+                : "These terms explain the conditions that apply when you use the NOVJAX website and how separate project agreements relate to it."}
             </p>
             <p className="mt-4 text-sm text-[#64748B]">
               Last Updated: {LAST_UPDATED}

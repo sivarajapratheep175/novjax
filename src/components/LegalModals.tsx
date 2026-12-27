@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { FileText, ShieldCheck, X } from 'lucide-react';
+import { OFFICIAL_EMAIL } from '../config/contactInfo';
 
 interface LegalModalProps {
   type: 'privacy' | 'terms' | null;
@@ -80,8 +81,8 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 className="text-base font-bold text-[#080F1C]"
               >
                 {type === 'privacy'
-                  ? 'SPLANJOX Privacy Policy'
-                  : 'SPLANJOX Terms of Service'}
+                  ? 'NOVJAX Privacy Policy'
+                  : 'NOVJAX Terms of Service'}
               </h3>
               <p className="text-xs text-[#64748B]">
                 Updated November 2026 · Website &amp; Client Inquiries
@@ -108,10 +109,10 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   1. Information Collected via the Inquiry Form
                 </h4>
                 <p>
-                  When you submit a project inquiry on splanjox.vercel.app, we
+                  When you submit a project inquiry on novjax.com, we
                   collect only the fields you enter: your full name, email
                   address, selected project type, and project description.
-                  Submissions are transmitted over HTTPS solely so SPLANJOX can
+                  Submissions are transmitted over HTTPS solely so NOVJAX can
                   review and reply to your inquiry.
                 </p>
               </div>
@@ -132,7 +133,7 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 </h4>
                 <p>
                   Startup concepts, technical specifications, and product
-                  requirements shared with SPLANJOX are treated confidentially
+                  requirements shared with NOVJAX are treated confidentially
                   and are never published without prior written consent.
                 </p>
               </div>
@@ -144,10 +145,10 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   You may request access to or deletion of any inquiry data at
                   any time by emailing{' '}
                   <a
-                    href="mailto:sivarajapratheep175@gmail.com"
+                    href={`mailto:${OFFICIAL_EMAIL}`}
                     className="text-[#2563EB] font-medium hover:underline break-all"
                   >
-                    sivarajapratheep175@gmail.com
+                    {OFFICIAL_EMAIL}
                   </a>
                   .
                 </p>
@@ -160,7 +161,7 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   1. Current Services &amp; Project Scope
                 </h4>
                 <p>
-                  SPLANJOX currently provides startup MVP development, custom
+                  NOVJAX currently provides startup MVP development, custom
                   web and mobile application development, backend and API
                   engineering, creative and UI/UX design, deployment support,
                   and practical AI automation. Specific deliverables, timelines,
@@ -197,10 +198,10 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   Questions regarding these terms or active client engagements
                   can be sent directly to{' '}
                   <a
-                    href="mailto:sivarajapratheep175@gmail.com"
+                    href={`mailto:${OFFICIAL_EMAIL}`}
                     className="text-[#2563EB] font-medium hover:underline break-all"
                   >
-                    sivarajapratheep175@gmail.com
+                    {OFFICIAL_EMAIL}
                   </a>
                   .
                 </p>

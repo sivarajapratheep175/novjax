@@ -109,11 +109,11 @@ async function sendViaResend(inquiry: ContactInquiry): Promise<{ sent: boolean; 
     return { sent: false };
   }
 
-  const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || 'SPLANJOX Website <onboarding@resend.dev>';
+  const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || 'NOVJAX Website <onboarding@resend.dev>';
   const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL;
 
   const textBody = [
-    'New project inquiry via SPLANJOX website',
+    'New project inquiry via NOVJAX website',
     '',
     `Inquiry ID: ${inquiry.id}`,
     `Name: ${inquiry.fullName}`,
@@ -135,7 +135,7 @@ async function sendViaResend(inquiry: ContactInquiry): Promise<{ sent: boolean; 
       from: fromEmail,
       to: [toEmail],
       reply_to: inquiry.email,
-      subject: `[SPLANJOX Inquiry] ${inquiry.projectType} — ${inquiry.fullName}`,
+      subject: `[NOVJAX Inquiry] ${inquiry.projectType} — ${inquiry.fullName}`,
       text: textBody,
     }),
   });
@@ -156,7 +156,7 @@ async function startServer(): Promise<void> {
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       ok: true,
-      service: 'splanjox-web',
+      service: 'novjax-web',
       emailRelayConfigured: Boolean(process.env.RESEND_API_KEY?.trim()),
     });
   });
@@ -253,7 +253,7 @@ async function startServer(): Promise<void> {
           ok: true,
           inquiryId: inquiry.id,
           deliveryMode: 'email',
-          message: 'Thank you. Your inquiry has been received and emailed to SPLANJOX.',
+          message: 'Thank you. Your inquiry has been received and emailed to NOVJAX.',
         });
         return;
       } catch (err) {
@@ -273,7 +273,7 @@ async function startServer(): Promise<void> {
       inquiryId: inquiry.id,
       deliveryMode: 'stored',
       message:
-        `Your inquiry has been recorded by the SPLANJOX server. Automated email relay is not configured yet—for urgent requests, please also email ${OFFICIAL_EMAIL}.`,
+        `Your inquiry has been recorded by the NOVJAX server. Automated email relay is not configured yet—for urgent requests, please also email ${OFFICIAL_EMAIL}.`,
     });
   });
 
@@ -293,11 +293,11 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, HOST, () => {
-    console.log(`SPLANJOX server listening on http://${HOST}:${PORT}`);
+    console.log(`NOVJAX server listening on http://${HOST}:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start SPLANJOX server:', err);
+  console.error('Failed to start NOVJAX server:', err);
   process.exit(1);
 });

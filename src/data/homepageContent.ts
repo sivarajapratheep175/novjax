@@ -58,7 +58,7 @@ export const COMPANY_UPDATES: readonly CompanyUpdate[] = [
   {
     id: 'company-announcements',
     title: 'Company announcements',
-    description: 'Official SPLANJOX announcements will be posted here.',
+    description: 'Official NOVJAX announcements will be posted here.',
     publicationDate: null,
     category: 'COMING SOON',
     isPlaceholder: true,

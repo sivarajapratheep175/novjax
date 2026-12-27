@@ -10,7 +10,7 @@ export const SelectedProjectsSection: React.FC = () => (
   >
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mb-12 sm:mb-14">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
+        <p className="text-sm font-semibold text-[#2563EB] mb-3">
           Selected Projects
         </p>
         <h2
@@ -21,7 +21,7 @@ export const SelectedProjectsSection: React.FC = () => (
         </h2>
         {SELECTED_PROJECTS.length > 0 && (
           <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-            A selection of SPLANJOX projects and work.
+            A selection of NOVJAX projects and work.
           </p>
         )}
       </div>
@@ -40,7 +40,7 @@ export const SelectedProjectsSection: React.FC = () => (
                   />
                 </div>
                 <div className="p-6 sm:p-7">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                  <p className="text-xs font-semibold text-[#2563EB]">
                     {project.category}
                   </p>
                   <div className="mt-2 flex items-start justify-between gap-4">

@@ -56,7 +56,7 @@ export const CreativeDesignSection: React.FC<CreativeDesignSectionProps> = ({
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
+          <p className="text-sm font-semibold text-[#2563EB] mb-3">
             Creative &amp; Design
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
@@ -69,7 +69,7 @@ export const CreativeDesignSection: React.FC<CreativeDesignSectionProps> = ({
         </div>
 
         <div className="mb-6">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#080F1C]">
+          <h3 className="text-sm font-semibold text-[#080F1C]">
             Our Services
           </h3>
         </div>

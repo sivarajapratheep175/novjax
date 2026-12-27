@@ -13,6 +13,8 @@ import {
 } from './components/HomepageContentSections';
 import { Footer } from './components/Footer';
 import { LegalPage } from './components/LegalPage';
+import { NotFoundPage } from './components/NotFoundPage';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { OFFICIAL_EMAIL } from './config/contactInfo';
 
@@ -20,11 +22,27 @@ export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
 
   if (path === '/privacy-policy') {
-    return <LegalPage type="privacy" />;
+    return (
+      <ErrorBoundary>
+        <LegalPage type="privacy" />
+      </ErrorBoundary>
+    );
   }
 
   if (path === '/terms-and-conditions') {
-    return <LegalPage type="terms" />;
+    return (
+      <ErrorBoundary>
+        <LegalPage type="terms" />
+      </ErrorBoundary>
+    );
+  }
+
+  if (path !== '/' && path !== '/index.html') {
+    return (
+      <ErrorBoundary>
+        <NotFoundPage />
+      </ErrorBoundary>
+    );
   }
 
   const scrollToSection = (id: string) => {
@@ -36,11 +54,12 @@ export default function App() {
 
   const handleSelectService = (projectType: string, serviceTitle: string) => {
     const subject = `Project enquiry: ${serviceTitle}`;
-    const body = `Hello SPLANJOX,\n\nI would like to discuss ${serviceTitle} for our project.\nProject type: ${projectType}`;
+    const body = `Hello NOVJAX,\n\nI would like to discuss ${serviceTitle} for our project.\nProject type: ${projectType}`;
     window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
+    <ErrorBoundary>
     <div className="min-h-screen bg-white text-[#080F1C] flex flex-col selection:bg-[#2563EB] selection:text-white">
       <a
         href="#main-content"
@@ -78,5 +97,6 @@ export default function App() {
 
       <Footer />
     </div>
+    </ErrorBoundary>
   );
 }

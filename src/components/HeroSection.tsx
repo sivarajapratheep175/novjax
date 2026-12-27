@@ -13,15 +13,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="home"
-      className="relative bg-[#080F1C] text-white border-b border-white/10"
+      className="relative overflow-hidden bg-[#080F1C] text-white border-b border-white/10"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] sm:h-[540px] sm:w-[540px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.2)_0%,rgba(124,58,237,0.1)_38%,transparent_72%)] blur-2xl"
+      />
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
         <div className="max-w-4xl space-y-6 sm:space-y-7">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#3B82F6]">
+          <p className="text-sm font-semibold text-[#60A5FA]">
             Technology &amp; Creative Solutions
           </p>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.08]">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.08] text-balance">
             Turning Ideas Into Digital Solutions.
           </h1>
 

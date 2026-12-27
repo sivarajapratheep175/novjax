@@ -41,12 +41,19 @@ export const Navbar: React.FC = () => {
               e.preventDefault();
               handleNavClick("#home");
             }}
-            className="flex items-center gap-3 shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+            aria-label="NOVJAX Home"
+            className="flex items-center gap-2 shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
           >
             <img
+              src="/favicon.jpg"
+              alt=""
+              aria-hidden="true"
+              className="h-8 w-8 object-contain mix-blend-screen shrink-0"
+            />
+            <img
               src="/assets/aistudio/Name.png"
-              alt="SPLANJOX"
-              className="h-8 w-auto max-w-[180px] object-contain"
+              alt="NOVJAX"
+              className="h-6 w-auto max-w-[140px] sm:max-w-[156px] object-contain mix-blend-screen"
             />
           </a>
 

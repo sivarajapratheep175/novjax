@@ -48,7 +48,7 @@ export const ScrollProgressBar: React.FC = () => {
       aria-label="Page scroll progress"
     >
       <div
-        className="h-full bg-[#2563EB] transition-transform duration-75 ease-out will-change-transform"
+        className="h-full bg-gradient-to-r from-[#00A8FF] via-[#2563EB] to-[#7C3AED] transition-transform duration-75 ease-out will-change-transform"
         style={{
           transform: `scaleX(${progress})`,
           transformOrigin: 'left',

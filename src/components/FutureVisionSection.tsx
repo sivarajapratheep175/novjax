@@ -49,14 +49,14 @@ export const FutureVisionSection: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
+            <p className="text-sm font-semibold text-[#2563EB] mb-3">
               Future Innovation
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
               Looking Beyond Today.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-              While novjax currently focuses on startup MVPs, custom web and
+              While NOVJAX currently focuses on startup MVPs, custom web and
               mobile software, backend engineering, and creative design, our
               long-term roadmap explores new domains where practical technology
               can create lasting value.
