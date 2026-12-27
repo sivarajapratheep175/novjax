@@ -1,7 +1,6 @@
 import React from "react";
 import { Compass, Linkedin, Target, Telescope } from "lucide-react";
 import { OFFICIAL_FOUNDER_LINKEDIN_URL } from "../config/contactInfo";
-import { NovjaxLogo } from "./NovjaxLogo";
 
 const PILLARS = [
   {
@@ -35,7 +34,7 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
-                About NOVJAX
+                About SPLANJOX
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
                 Building Technology With Purpose.
@@ -43,7 +42,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             <p className="text-base text-[#64748B] leading-relaxed">
-              NOVJAX is an independent technology and software company
+              SPLANJOX is an independent technology and software company
               originating from Sri Lanka with a long-term global perspective.
               Today, we focus on helping startups and entrepreneurs turn early
               ideas into dependable, well-engineered digital products.
@@ -54,7 +53,7 @@ export const AboutSection: React.FC = () => {
                 <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
                   <img
                     src="/assets/aistudio/ProfilePic_615d4b7a.jpg"
-                    alt="Sivaraja Pratheep, Founder of NOVJAX"
+                    alt="Sivaraja Pratheep, Founder of SPLANJOX"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -81,15 +80,19 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-7">
             <figure className="rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C] flex items-center justify-center p-10 sm:p-16">
-                <NovjaxLogo variant="light" layout="stacked" size="lg" />
+                <img
+                  src="/assets/aistudio/Name.png"
+                  alt="SPLANJOX"
+                  className="w-full max-w-[320px] sm:max-w-[380px] h-auto object-contain select-none"
+                />
                 {/* <video
                   controls
                   playsInline
                   preload="metadata"
-                  aria-label="NOVJAX introduction video"
+                  aria-label="SPLANJOX introduction video"
                   className="h-full w-full object-contain"
                 >
-                  <source src="/assets/aistudio/SPLANJOX.mp4" type="video/mp4" />
+                  <source src="/assets/aistudio/SPLANJO.mp4" type="video/mp4" />
                   Your browser does not support embedded videos.
                 </video> */}
               </div>

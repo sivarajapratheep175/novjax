@@ -36,7 +36,7 @@ export default function App() {
 
   const handleSelectService = (projectType: string, serviceTitle: string) => {
     const subject = `Project enquiry: ${serviceTitle}`;
-    const body = `Hello NOVJAX,\n\nI would like to discuss ${serviceTitle} for our project.\nProject type: ${projectType}`;
+    const body = `Hello SPLANJOX,\n\nI would like to discuss ${serviceTitle} for our project.\nProject type: ${projectType}`;
     window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 

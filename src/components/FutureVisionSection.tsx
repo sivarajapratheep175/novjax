@@ -56,7 +56,7 @@ export const FutureVisionSection: React.FC = () => {
               Looking Beyond Today.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-              While NOVJAX currently focuses on startup MVPs, custom web and
+              While SPLANJOX currently focuses on startup MVPs, custom web and
               mobile software, backend engineering, and creative design, our
               long-term roadmap explores new domains where practical technology
               can create lasting value.

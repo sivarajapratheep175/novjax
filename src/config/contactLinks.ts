@@ -17,7 +17,7 @@ export function getWhatsappUrl(): string | null {
   const digits = raw.replace(/\D/g, '');
   if (digits.length < 8) return null;
   const prefill = encodeURIComponent(
-    "Hello NOVJAX, I'd like to discuss a project."
+    "Hello SPLANJOX, I'd like to discuss a project."
   );
   return `https://wa.me/${digits}?text=${prefill}`;
 }

@@ -70,7 +70,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const handleRequestChannel = (channelName: 'WhatsApp' | 'LinkedIn') => {
     setProjectType('Technical Consultation');
     setMessage(
-      `Hello NOVJAX,\n\nPlease share your direct ${channelName} link so we can connect regarding a project.`
+      `Hello SPLANJOX,\n\nPlease share your direct ${channelName} link so we can connect regarding a project.`
     );
     setStatus('idle');
     const messageEl = document.getElementById('contact-message');
@@ -112,7 +112,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   const buildMailtoHref = () => {
-    const subject = `[NOVJAX Inquiry] ${projectType} — ${fullName.trim() || 'Website Visitor'}`;
+    const subject = `[SPLANJOX Inquiry] ${projectType} — ${fullName.trim() || 'Website Visitor'}`;
     const body = [
       `Name: ${fullName.trim()}`,
       `Email: ${email.trim()}`,
