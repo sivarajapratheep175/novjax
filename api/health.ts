@@ -10,7 +10,7 @@ interface ApiResponse {
 export default function handler(_req: ApiRequest, res: ApiResponse) {
   res.status(200).json({
     ok: true,
-    service: 'splanjox-web',
+    service: 'novjax-web',
     emailRelayConfigured: Boolean(process.env.RESEND_API_KEY?.trim()),
   });
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { NovjaxLogo } from "./NovjaxLogo";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -41,13 +42,10 @@ export const Navbar: React.FC = () => {
               e.preventDefault();
               handleNavClick("#home");
             }}
+            aria-label="NOVJAX Home"
             className="flex items-center gap-3 shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
           >
-            <img
-              src="/assets/aistudio/Name.png"
-              alt="SPLANJOX"
-              className="h-8 w-auto max-w-[180px] object-contain"
-            />
+            <NovjaxLogo variant="light" size="md" />
           </a>
 
           <nav

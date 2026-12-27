@@ -1,5 +1,6 @@
 import React from "react";
 import { Globe, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { NovjaxLogo } from "./NovjaxLogo";
 import {
   getLinkedinUrl,
   getWhatsappUrl,
@@ -31,11 +32,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/assets/aistudio/Name.png"
-                alt="SPLANJOX"
-                className="h-8 w-auto max-w-[180px] object-contain"
-              />
+              <NovjaxLogo variant="light" size="md" />
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               Beyond Innovation. Building the Future. We create practical
@@ -126,7 +123,7 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
                 >
                   <Globe className="w-4 h-4 text-[#3B82F6] shrink-0" />
-                  <span>splanjox.com</span>
+                  <span>novjax.com</span>
                 </a>
               </li>
             </ul>
@@ -134,7 +131,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>&copy; {new Date().getFullYear()} SPLANJOX</p>
+          <p>&copy; {new Date().getFullYear()} NOVJAX</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
               href="/privacy-policy"

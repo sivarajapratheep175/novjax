@@ -267,7 +267,7 @@ export const LatestUpdatesSection: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           label="LATEST UPDATES"
-          title="What's New at SPLANJOX?"
+          title="What's New at NOVJAX?"
           description=""
           headingId="updates-heading"
         />

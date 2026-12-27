@@ -21,7 +21,7 @@ export const SelectedProjectsSection: React.FC = () => (
         </h2>
         {SELECTED_PROJECTS.length > 0 && (
           <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-            A selection of SPLANJOX projects and work.
+            A selection of NOVJAX projects and work.
           </p>
         )}
       </div>

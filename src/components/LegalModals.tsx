@@ -80,8 +80,8 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 className="text-base font-bold text-[#080F1C]"
               >
                 {type === 'privacy'
-                  ? 'SPLANJOX Privacy Policy'
-                  : 'SPLANJOX Terms of Service'}
+                  ? 'NOVJAX Privacy Policy'
+                  : 'NOVJAX Terms of Service'}
               </h3>
               <p className="text-xs text-[#64748B]">
                 Updated November 2026 · Website &amp; Client Inquiries
@@ -108,10 +108,10 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   1. Information Collected via the Inquiry Form
                 </h4>
                 <p>
-                  When you submit a project inquiry on splanjox.vercel.app, we
+                  When you submit a project inquiry on this website, we
                   collect only the fields you enter: your full name, email
                   address, selected project type, and project description.
-                  Submissions are transmitted over HTTPS solely so SPLANJOX can
+                  Submissions are transmitted over HTTPS solely so NOVJAX can
                   review and reply to your inquiry.
                 </p>
               </div>
@@ -132,7 +132,7 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 </h4>
                 <p>
                   Startup concepts, technical specifications, and product
-                  requirements shared with SPLANJOX are treated confidentially
+                  requirements shared with NOVJAX are treated confidentially
                   and are never published without prior written consent.
                 </p>
               </div>
@@ -160,7 +160,7 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   1. Current Services &amp; Project Scope
                 </h4>
                 <p>
-                  SPLANJOX currently provides startup MVP development, custom
+                  NOVJAX currently provides startup MVP development, custom
                   web and mobile application development, backend and API
                   engineering, creative and UI/UX design, deployment support,
                   and practical AI automation. Specific deliverables, timelines,
